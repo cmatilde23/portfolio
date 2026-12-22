@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Carpetas from '../components/Carpetas.astro';
+import { idiomaDe, proyectosDe, rutas, t } from '../i18n';
+const i = idiomaDe(Astro.url), j = i === 'es' ? 'en' : 'es', L = t[i];
+const proyectos = await proyectosDe(i);
+---
+<Base titulo={L.proyectos} descripcion={i === 'es' ? 'Seis proyectos de tecnología aplicada al arte y al patrimonio.' : 'Six projects on technology for art and heritage.'} otra={rutas.proyectos[j]}>
+  <h1 class="titular margen">{L.proyectos}</h1>
+  <Carpetas proyectos={proyectos} nivel="h2" />
+</Base>
+<style>
+  h1 { padding-top: 54px; }
+</style>

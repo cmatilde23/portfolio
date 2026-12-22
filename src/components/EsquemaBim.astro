@@ -1,0 +1,43 @@
+---
+/** Las tres capas de datos del TFM, dibujadas como planos apilados. */
+import { idiomaDe } from '../i18n';
+const L = {
+  es: { alt: 'Tres planos apilados: arriba la colección, en medio la conexión y abajo el edificio. Unas líneas verticales unen cada pieza con su estancia.',
+    capas: [['Colección', 'Entre 10 y 15 piezas con ficha normalizada, según Spectrum o DOMUS: inventario, denominación, autor y fecha, materiales, ubicación, estado y riesgo.'], ['Conexión', 'Cada pieza, enlazada a su estancia y a las condiciones ambientales de esa estancia, posiblemente medidas con sensores IoT.'], ['Edificio', 'El modelo HBIM, con sus fases históricas y sus patologías.']] },
+  en: { alt: 'Three stacked planes: the collection on top, the link in the middle and the building below. Vertical lines join each piece to its room.',
+    capas: [['Collection', 'Ten to fifteen pieces with a standard record, following Spectrum or DOMUS: inventory number, name, author and date, materials, location, condition and risk.'], ['Link', 'Each piece, linked to its room and to the climate of that room, possibly measured with IoT sensors.'], ['Building', 'The HBIM model, with its historical phases and its damage.']] },
+}[idiomaDe(Astro.url)];
+
+const iso = (x: number, y: number, z: number) => [((x - y) * 0.866).toFixed(1), ((x + y) * 0.5 - z).toFixed(1)].join(' ');
+const plano = (x: number, y: number, w: number, h: number, z: number) => `M${iso(x, y, z)}L${iso(x + w, y, z)}L${iso(x + w, y + h, z)}L${iso(x, y + h, z)}Z`;
+// x, y, ancho, fondo, número de piezas
+const salas = [[0, 18, 20, 24, 2], [20, 15, 50, 30, 3], [70, 16, 24, 26, 4], [70, 42, 24, 16, 3], [34, 45, 26, 13, 2]];
+const centros = salas.map(([x, y, w, h]) => [x + w / 2, y + h / 2]);
+const Z = [0, 62, 124];
+const cruz = (x: number, y: number) => `M${iso(x - 1.8, y - 1.8, Z[2])}L${iso(x + 1.8, y + 1.8, Z[2])}M${iso(x - 1.8, y + 1.8, Z[2])}L${iso(x + 1.8, y - 1.8, Z[2])}`;
+const piezas = salas.flatMap(([x, y, w, h, n]) => Array.from({ length: n }, (_, k) => cruz(x + (w * (k + 1)) / (n + 1), y + h / 2)));
+const subida = (a: number, b: number) => centros.map(([x, y]) => `M${iso(x, y, a)}L${iso(x, y, b)}`).join('');
+---
+<div class="esquema ancho">
+  <svg viewBox="-60 -128 156 222" role="img" aria-label={L.alt}>
+    <g fill="none" stroke="#490b0c" stroke-width=".5" stroke-linejoin="round">
+      <path d={plano(-4, 8, 104, 58, Z[0])} fill="#a4bcd4"></path>
+      {salas.map(([x, y, w, h]) => <path d={plano(x, y, w, h, Z[0])} fill="#fff" stroke-width=".8"></path>)}
+      <path d={subida(Z[0], Z[1])} stroke-dasharray="1.6 1.4"></path>
+      <path d={plano(-4, 8, 104, 58, Z[1])} fill="#fff" fill-opacity=".88"></path>
+      {centros.map(([x, y]) => <path d={plano(x - 4, y - 4, 8, 8, Z[1])} fill="#909b4d"></path>)}
+      <path d={subida(Z[1], Z[2])} stroke-dasharray="1.6 1.4"></path>
+      <path d={plano(-4, 8, 104, 58, Z[2])} fill="#f3e5c2" fill-opacity=".92"></path>
+      <path d={piezas.join('')} stroke-width="1.1" stroke-linecap="round"></path>
+    </g>
+  </svg>
+  <ol>{L.capas.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
+</div>
+<style>
+  .esquema { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(28px, 4vw, 64px); align-items: stretch; }
+  svg { width: 100%; height: auto; }
+  ol { list-style: none; padding: 0; display: grid; grid-template-rows: repeat(3, 1fr); padding-block: 6% 4%; }
+  li { max-width: 34em; align-self: center; }
+  h3 { font-size: 1.9rem; margin-bottom: 8px; }
+  @media (max-width: 800px) { .esquema { grid-template-columns: minmax(0, 1fr); gap: 24px; } svg { max-width: 320px; margin: auto; } ol { gap: 20px; padding: 0; } }
+</style>

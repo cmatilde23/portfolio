@@ -1,0 +1,8 @@
+---
+import Vista from '../../../vistas/Entrada.astro';
+import { blogDe, slug } from '../../../i18n';
+export async function getStaticPaths() {
+  return (await blogDe('en')).map((e) => ({ params: { slug: slug(e.id) }, props: { e } }));
+}
+---
+<Vista {...Astro.props} />

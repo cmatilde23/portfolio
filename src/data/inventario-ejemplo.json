@@ -1,0 +1,355 @@
+{
+ "aviso": "Datos de ejemplo. Las piezas, los estados y las medidas son inventados y se sustituirán cuando avance el TFM.",
+ "estancias": [
+  {
+   "id": "nave",
+   "nombre": "Nave",
+   "temperatura": [
+    8.4,
+    9.9,
+    13.1,
+    15.7,
+    19.8,
+    21.5,
+    23,
+    22.7,
+    19.2,
+    16.3,
+    11.9,
+    9.9
+   ],
+   "humedad": [
+    69.4,
+    68.9,
+    66.6,
+    61.7,
+    58.3,
+    54.5,
+    54,
+    55.7,
+    57.7,
+    62.3,
+    65.4,
+    68.9
+   ],
+   "en": "Nave"
+  },
+  {
+   "id": "mayor",
+   "nombre": "Capilla mayor",
+   "temperatura": [
+    9.9,
+    11.3,
+    14.1,
+    16.2,
+    19.8,
+    21.1,
+    22.5,
+    22.3,
+    19.2,
+    16.8,
+    12.9,
+    11.3
+   ],
+   "humedad": [
+    63.4,
+    63.2,
+    61.6,
+    57.7,
+    55.3,
+    52.2,
+    52,
+    53.4,
+    54.7,
+    58.3,
+    60.4,
+    63.2
+   ],
+   "en": "Main chapel"
+  },
+  {
+   "id": "sacristia",
+   "nombre": "Sacristía",
+   "temperatura": [
+    12.9,
+    14,
+    16.1,
+    17.2,
+    19.8,
+    20.4,
+    21.5,
+    21.6,
+    19.2,
+    17.8,
+    14.9,
+    14
+   ],
+   "humedad": [
+    55.4,
+    55.5,
+    54.6,
+    51.7,
+    50.3,
+    47.9,
+    48,
+    49.1,
+    49.7,
+    52.3,
+    53.4,
+    55.5
+   ],
+   "en": "Sacristy"
+  },
+  {
+   "id": "coro",
+   "nombre": "Coro",
+   "temperatura": [
+    6.9,
+    8.6,
+    12.1,
+    15.2,
+    19.8,
+    21.8,
+    23.5,
+    23,
+    19.2,
+    15.8,
+    10.9,
+    8.6
+   ],
+   "humedad": [
+    74.4,
+    73.8,
+    71.1,
+    65.7,
+    61.8,
+    57.6,
+    57,
+    58.8,
+    61.2,
+    66.3,
+    69.9,
+    73.8
+   ],
+   "en": "Choir"
+  },
+  {
+   "id": "lateral",
+   "nombre": "Capilla lateral",
+   "temperatura": [
+    7.9,
+    9.4,
+    12.4,
+    14.7,
+    18.6,
+    20,
+    21.5,
+    21.2,
+    18,
+    15.3,
+    11.2,
+    9.4
+   ],
+   "humedad": [
+    75.4,
+    75.2,
+    73.6,
+    69.7,
+    67.3,
+    64.2,
+    64,
+    65.4,
+    66.7,
+    70.3,
+    72.4,
+    75.2
+   ],
+   "en": "Side chapel"
+  }
+ ],
+ "piezas": [
+  {
+   "inventario": "EJ-001",
+   "denominacion": "Retablo",
+   "autor": "Autor de ejemplo",
+   "material": "Madera policromada",
+   "estancia": "mayor",
+   "estado": "Regular",
+   "riesgo": "Alto",
+   "en": [
+    "Altarpiece",
+    "Polychrome wood"
+   ]
+  },
+  {
+   "inventario": "EJ-002",
+   "denominacion": "Sagrario",
+   "autor": "Autor de ejemplo",
+   "material": "Plata",
+   "estancia": "mayor",
+   "estado": "Bueno",
+   "riesgo": "Bajo",
+   "en": [
+    "Tabernacle",
+    "Silver"
+   ]
+  },
+  {
+   "inventario": "EJ-003",
+   "denominacion": "Pintura sobre tabla",
+   "autor": "Autor de ejemplo",
+   "material": "Óleo sobre tabla",
+   "estancia": "mayor",
+   "estado": "Malo",
+   "riesgo": "Alto",
+   "en": [
+    "Panel painting",
+    "Oil on panel"
+   ]
+  },
+  {
+   "inventario": "EJ-004",
+   "denominacion": "Frontal de altar",
+   "autor": "Autor de ejemplo",
+   "material": "Seda e hilo metálico",
+   "estancia": "mayor",
+   "estado": "Regular",
+   "riesgo": "Medio",
+   "en": [
+    "Altar frontal",
+    "Silk and metal thread"
+   ]
+  },
+  {
+   "inventario": "EJ-005",
+   "denominacion": "Crucificado",
+   "autor": "Autor de ejemplo",
+   "material": "Madera policromada",
+   "estancia": "nave",
+   "estado": "Bueno",
+   "riesgo": "Medio",
+   "en": [
+    "Crucifix",
+    "Polychrome wood"
+   ]
+  },
+  {
+   "inventario": "EJ-006",
+   "denominacion": "Púlpito",
+   "autor": "Autor de ejemplo",
+   "material": "Hierro y madera",
+   "estancia": "nave",
+   "estado": "Bueno",
+   "riesgo": "Bajo",
+   "en": [
+    "Pulpit",
+    "Iron and wood"
+   ]
+  },
+  {
+   "inventario": "EJ-007",
+   "denominacion": "Lienzo de ánimas",
+   "autor": "Autor de ejemplo",
+   "material": "Óleo sobre lienzo",
+   "estancia": "nave",
+   "estado": "Regular",
+   "riesgo": "Medio",
+   "en": [
+    "Canvas of souls",
+    "Oil on canvas"
+   ]
+  },
+  {
+   "inventario": "EJ-008",
+   "denominacion": "Capa pluvial",
+   "autor": "Autor de ejemplo",
+   "material": "Seda bordada",
+   "estancia": "sacristia",
+   "estado": "Malo",
+   "riesgo": "Alto",
+   "en": [
+    "Cope",
+    "Embroidered silk"
+   ]
+  },
+  {
+   "inventario": "EJ-009",
+   "denominacion": "Cáliz",
+   "autor": "Autor de ejemplo",
+   "material": "Plata dorada",
+   "estancia": "sacristia",
+   "estado": "Bueno",
+   "riesgo": "Bajo",
+   "en": [
+    "Chalice",
+    "Gilt silver"
+   ]
+  },
+  {
+   "inventario": "EJ-010",
+   "denominacion": "Cajonera",
+   "autor": "Autor de ejemplo",
+   "material": "Nogal",
+   "estancia": "sacristia",
+   "estado": "Bueno",
+   "riesgo": "Medio",
+   "en": [
+    "Vestment chest",
+    "Walnut"
+   ]
+  },
+  {
+   "inventario": "EJ-011",
+   "denominacion": "Libro coral",
+   "autor": "Autor de ejemplo",
+   "material": "Pergamino",
+   "estancia": "coro",
+   "estado": "Regular",
+   "riesgo": "Alto",
+   "en": [
+    "Choir book",
+    "Parchment"
+   ]
+  },
+  {
+   "inventario": "EJ-012",
+   "denominacion": "Facistol",
+   "autor": "Autor de ejemplo",
+   "material": "Nogal",
+   "estancia": "coro",
+   "estado": "Bueno",
+   "riesgo": "Bajo",
+   "en": [
+    "Lectern",
+    "Walnut"
+   ]
+  },
+  {
+   "inventario": "EJ-013",
+   "denominacion": "Lápida",
+   "autor": "Autor de ejemplo",
+   "material": "Piedra caliza",
+   "estancia": "lateral",
+   "estado": "Regular",
+   "riesgo": "Bajo",
+   "en": [
+    "Gravestone",
+    "Limestone"
+   ]
+  },
+  {
+   "inventario": "EJ-014",
+   "denominacion": "Imagen de vestir",
+   "autor": "Autor de ejemplo",
+   "material": "Madera y textil",
+   "estancia": "lateral",
+   "estado": "Malo",
+   "riesgo": "Alto",
+   "en": [
+    "Dressed statue",
+    "Wood and textile"
+   ]
+  }
+ ],
+ "avisoEn": "Sample data. The pieces, conditions and readings are invented and will be replaced as the thesis progresses."
+}

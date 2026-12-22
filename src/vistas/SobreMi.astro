@@ -1,0 +1,42 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Hueco from '../components/Hueco.astro';
+import { sobre } from '../data/sobre';
+import { idiomaDe, rutas, t } from '../i18n';
+const i = idiomaDe(Astro.url), j = i === 'es' ? 'en' : 'es', L = t[i], S = sobre[i];
+const m = (await getEntry('textos', `${i}/manifiesto`))!;
+const { Content } = await render(m);
+---
+<Base titulo={L.sobre} descripcion={S.entrada} otra={rutas.sobre[j]}>
+  <section class="margen yo">
+    <div><h1 class="titular">{L.sobre}</h1><div class="foto"><Hueco texto={S.foto} proporcion="4 / 5" /></div></div>
+    <div>
+      <p class="entrada">{S.entrada}</p>
+      {S.bloques.map((b) => (
+        <div class="bloque">
+          <div><h2>{b.titulo}</h2>{b.prueba && <span class="prov">{L.deprueba}</span>}</div>
+          <dl>{b.filas.map(([a, c]) => <div><dt>{a}</dt><dd>{c}</dd></div>)}</dl>
+        </div>
+      ))}
+      <p class="cv"><span class="prov">{S.cv}</span></p>
+    </div>
+  </section>
+  <section class="manifiesto tejido" id="manifiesto">
+    <h2 class="titular">{m.data.titulo}</h2>
+    <div>{m.data.provisional && <p><span class="prov">{L.provisional}</span></p>}<Content /></div>
+  </section>
+</Base>
+<style>
+  .yo, .manifiesto { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
+  .yo { padding-block: 54px 110px; }
+  .foto { max-width: 340px; margin-top: 36px; }
+  .entrada { font-size: 1.35rem; line-height: 1.45; margin-bottom: 48px; }
+  .bloque { padding: 22px 0; border-top: 1px solid; display: grid; grid-template-columns: 9em 1fr; gap: 12px 24px; }
+  .bloque h2 { font-size: 1.9rem; margin-bottom: 6px; }
+  dl { display: grid; gap: 10px; } dl div { display: grid; grid-template-columns: 8.5em 1fr; gap: 4px 16px; } dt { color: var(--sepia); }
+  .cv { border-top: 1px solid; padding-top: 22px; }
+  .manifiesto { background-color: var(--amarillo); padding: 88px var(--m) 104px; }
+  .manifiesto > div { display: grid; gap: 18px; max-width: 36em; font-size: 1.25rem; line-height: 1.5; }
+  @media (max-width: 800px) { .yo, .manifiesto { grid-template-columns: minmax(0, 1fr); } .yo { padding-block: 32px 72px; } .manifiesto { padding-block: 64px 72px; } .bloque, dl div { grid-template-columns: 1fr; } .manifiesto > div { font-size: 1.125rem; } }
+</style>

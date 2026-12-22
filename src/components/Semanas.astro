@@ -1,0 +1,16 @@
+---
+import Puntada from './Puntada.astro';
+interface Props { escritas: number[] }
+import { idiomaDe } from '../i18n';
+const { escritas } = Astro.props;
+const nombre = idiomaDe(Astro.url) === 'en' ? `Calendar of 52 weeks, ${escritas.length} with a post` : `Calendario de 52 semanas, ${escritas.length} con entrada`;
+---
+<div class="semanas" role="img" aria-label={nombre}>
+  {Array.from({ length: 52 }, (_, i) => <span class:list={[{ hecha: escritas.includes(i + 1) }]}><Puntada /></span>)}
+</div>
+<style>
+  .semanas { display: grid; grid-template-columns: repeat(26, 1fr); gap: 3px; color: var(--granate); margin-bottom: 10px; }
+  span { opacity: .2; }
+  .hecha { opacity: 1; }
+  @media (max-width: 800px) { .semanas { grid-template-columns: repeat(13, 1fr); } }
+</style>

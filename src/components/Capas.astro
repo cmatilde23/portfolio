@@ -1,0 +1,181 @@
+---
+/**
+ * Comparador de 2 o 3 capas de una misma obra. Sin JavaScript se queda en una
+ * comparación fija; en papel, las capas salen una junto a otra.
+ */
+import { Image } from 'astro:assets';
+import { obraDe } from '../data/obras';
+import { idiomaDe } from '../i18n';
+interface Props { obra?: string; inicio?: number; prioridad?: boolean; lateral?: boolean; sizes?: string }
+const { obra: cual = 'memling', inicio = 46, prioridad = false, lateral = false, sizes = '(max-width: 800px) 100vw, 660px' } = Astro.props;
+const idioma = idiomaDe(Astro.url);
+const obra = obraDe(cual, idioma);
+const L = {
+  es: { grupo: 'Capa que se compara', rango: 'Cuánto se ve de la primera capa', visible: 'a la vista', punto: 'Punto' },
+  en: { grupo: 'Layer to compare', rango: 'How much of the first layer is shown', visible: 'shown', punto: 'Point' },
+}[idioma];
+const [base, ...tecnicas] = obra.capas;
+const primera = tecnicas[0];
+const img = { widths: [420, 700, 1000, 1400], sizes, quality: 68 };
+---
+<capas-obra class:list={['capas', { lateral }]} data-capa={primera.id} data-inicio={inicio} style={`--hoja:${primera.fondo};--x:${inicio}%`}>
+  <div class="fichas" role="group" aria-label={L.grupo}>
+    {obra.capas.map((c) => (
+      <button type="button" class="solapa" data-c={c.id} aria-pressed={c === primera ? 'true' : 'false'} style={`--f:${c.fondo};--t:${c.texto}`}>{c.nombre}</button>
+    ))}
+  </div>
+  <div class="hoja">
+    <div class="marco" style={`aspect-ratio:${base.imagen.width} / ${base.imagen.height}`}>
+      {tecnicas.map((c, i) => <Image class:list={['base', { activa: i === 0 }]} data-c={c.id} src={c.imagen} alt="" {...img} loading={prioridad && i === 0 ? 'eager' : 'lazy'} draggable="false" />)}
+      <Image class="arriba" src={base.imagen} alt={obra.alt} {...img} loading={prioridad ? 'eager' : 'lazy'} fetchpriority={prioridad ? 'high' : 'auto'} draggable="false" />
+      <svg aria-hidden="true"><path class="corte"></path><path class="flechas" d="M-3-5l-5 5 5 5M5-5l5 5-5 5"></path></svg>
+      <input type="range" min="0" max="100" step="1" value={inicio} aria-label={L.rango} data-visible={L.visible} />
+      {tecnicas.flatMap((c, i) => (c.puntos ?? []).map((p, n) => (
+        <button type="button" class="punto" data-c={c.id} data-n={n} hidden={i > 0} style={`left:${p.x}%;top:${p.y}%`} aria-label={`${L.punto} ${n + 1}: ${p.texto}`}><span>{n + 1}</span></button>
+      )))}
+    </div>
+  </div>
+  <div class="cartela" aria-live="polite">
+    {obra.capas.map((c) => (
+      <div class="obs" data-c={c.id} hidden={c !== primera}>
+        <p>{c.nota}</p>
+        {c.puntos && <ol>{c.puntos.map((p, n) => <li data-n={n}>{p.texto}</li>)}</ol>}
+      </div>
+    ))}
+  </div>
+  <p class="ficha">{obra.ficha}</p>
+  <div class="impresa">
+    {obra.capas.map((c) => <figure><Image src={c.imagen} alt={c.nombre} width={700} loading="lazy" /><figcaption>{c.nombre}</figcaption></figure>)}
+  </div>
+</capas-obra>
+
+<style>
+  .capas { display: block; width: 100%; }
+  .fichas { display: flex; padding-left: 12px; }
+  .solapa { font-weight: 500; font-size: 1rem; border: 0; height: 46px; padding: 0 calc(44px * var(--k) + 3px); cursor: pointer; margin: 8px calc(-22px * var(--k)) 0 0; position: relative; z-index: 1; background: var(--f); color: var(--t); transition: margin .2s var(--salida), height .2s var(--salida); }
+  .solapa[aria-pressed='true'] { z-index: 4; margin-top: 0; height: 54px; }
+  .solapa:focus-visible { outline: 0; text-decoration: underline 2px; text-underline-offset: 5px; }
+  .hoja { background: var(--hoja); padding: 14px; transition: background-color .25s; position: relative; z-index: 3; }
+  .marco { position: relative; overflow: hidden; background: #2a2320; }
+  .marco img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; }
+  .base { opacity: 0; transition: opacity .25s; }
+  .base.activa { opacity: 1; }
+  .arriba { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; fill: none; stroke: #fff; stroke-width: 1.5; }
+  input { position: absolute; inset: 0 -22px; width: calc(100% + 44px); max-width: none; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; touch-action: pan-y; appearance: none; }
+  input::-webkit-slider-thumb { appearance: none; width: 44px; height: 1400px; }
+  input::-moz-range-thumb { width: 44px; height: 1400px; border: 0; }
+  .marco:has(input:focus-visible) { outline: 3px solid var(--granate); outline-offset: 3px; }
+  .punto { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 0; background: none; padding: 7px; cursor: pointer; transition: opacity .15s; }
+  .punto[hidden] { display: none; }
+  .punto.tapado { opacity: 0; pointer-events: none; }
+  .punto span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fff; color: var(--tinta); font-size: .9375rem; font-weight: 600; border: 2px solid var(--granate); transition: background-color .15s, color .15s; }
+  .punto[aria-current] span { background: var(--granate); color: #fff; }
+  @media (hover: hover) { .punto:hover span { background: var(--granate); color: #fff; } }
+  .punto:focus-visible { outline-offset: -5px; outline-color: #fff; }
+  .cartela { display: grid; padding-top: 14px; font-size: .9375rem; line-height: 1.45; }
+  /* Todas ocupan la misma celda: al cambiar de capa no salta la página. */
+  .obs { grid-area: 1 / 1; }
+  .obs[hidden] { display: block; visibility: hidden; }
+  ol { padding-left: 1.5em; margin-top: 4px; }
+  li::marker { font-weight: 600; }
+  li[aria-current] { color: var(--granate); text-decoration: underline 1px; text-underline-offset: 4px; }
+  .ficha { color: var(--sepia); font-size: .875rem; line-height: 1.45; margin-top: 8px; max-width: 72ch; }
+  .impresa { display: none; }
+  /* Con la cartela al lado, como en una sala. La imagen cabe siempre en la pantalla. */
+  @media screen and (min-width: 1000px) {
+    .lateral { display: grid; grid-template: auto auto 1fr / min(62vw, 860px, max(480px, calc((100svh - 130px) * 1.07))) minmax(0, 1fr); column-gap: clamp(28px, 3vw, 48px); }
+    .lateral .fichas { grid-area: 1 / 1; }
+    .lateral .hoja { grid-area: 2 / 1 / 4 / 2; }
+    .lateral .cartela { grid-area: 2 / 2; padding-top: 0; font-size: 1.0625rem; }
+    .lateral .ficha { grid-area: 3 / 2; align-self: end; }
+  }
+  @media (max-width: 800px) {
+    .fichas { padding-left: 0; margin-left: -12px; }
+    .hoja { margin-inline: calc(var(--m) * -1); padding: 10px; }
+  }
+  @media print {
+    .fichas, .hoja, .cartela { display: none; }
+    .impresa { display: flex; gap: 4mm; }
+    .impresa figure { flex: 1; break-inside: avoid; }
+    figcaption { font-size: 9pt; padding-top: 1mm; }
+  }
+</style>
+
+<script>
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  class CapasObra extends HTMLElement {
+    connectedCallback() {
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!;
+      const todos = <T extends Element>(s: string) => [...this.querySelectorAll<T>(s)];
+      const marco = $<HTMLElement>('.marco'), rango = $<HTMLInputElement>('input'), arriba = $<HTMLElement>('.arriba');
+      const corte = $<SVGPathElement>('.corte'), flechas = $<SVGPathElement>('.flechas');
+      const fichas = todos<HTMLButtonElement>('.solapa'), puntos = todos<HTMLButtonElement>('.punto');
+      const [visible, tecnica] = fichas.map((f) => f.dataset.c!);
+      const inicio = +this.dataset.inicio!;
+      let cuadro = 0;
+
+      const pinta = () => {
+        const W = marco.clientWidth, H = marco.clientHeight, x = (W * +rango.value) / 100, R = Math.min(34, W * 0.06), a = H / 2;
+        // Media luna troquelada: lo visible asoma sobre la capa técnica.
+        const d = `M${x} 0V${a - R}A${R} ${R} 0 0 1 ${x} ${a + R}V${H}`;
+        arriba.style.clipPath = `path("${d}H0V0Z")`;
+        corte.setAttribute('d', d);
+        flechas.setAttribute('transform', `translate(${x + R * 0.38} ${a})`);
+        rango.setAttribute('aria-valuetext', `${Math.round(+rango.value)} % ${rango.dataset.visible}`);
+        puntos.forEach((p) => {
+          const tapado = parseFloat(p.style.left) < +rango.value + 2;
+          p.classList.toggle('tapado', tapado);
+          p.tabIndex = tapado ? -1 : 0;
+        });
+      };
+      const ir = (v: number) => {
+        cancelAnimationFrame(cuadro);
+        const de = +rango.value, t0 = performance.now();
+        if (quieto.matches) { rango.value = String(v); return pinta(); }
+        const paso = (t: number) => {
+          const k = Math.min(1, Math.max(0, (t - t0) / 450));
+          rango.value = String(de + (v - de) * (1 - (1 - k) ** 4));
+          pinta();
+          if (k < 1) cuadro = requestAnimationFrame(paso);
+        };
+        cuadro = requestAnimationFrame(paso);
+      };
+      const senala = (n: string | null) => {
+        const c = this.dataset.capa;
+        todos<HTMLElement>('.punto, .obs li').forEach((e) => {
+          const capa = e.dataset.c ?? e.closest<HTMLElement>('.obs')!.dataset.c;
+          if (n !== null && capa === c && e.dataset.n === n) e.setAttribute('aria-current', 'true');
+          else e.removeAttribute('aria-current');
+        });
+      };
+      const pon = (id: string, mueve = true) => {
+        this.dataset.capa = id;
+        senala(null);
+        fichas.forEach((f) => {
+          const si = f.dataset.c === id;
+          f.setAttribute('aria-pressed', String(si));
+          if (si) this.style.setProperty('--hoja', f.style.getPropertyValue('--f'));
+        });
+        todos<HTMLElement>('.obs').forEach((o) => (o.hidden = o.dataset.c !== id));
+        puntos.forEach((p) => (p.hidden = p.dataset.c !== id));
+        if (id !== visible) todos<HTMLElement>('.base').forEach((b) => b.classList.toggle('activa', b.dataset.c === id));
+        if (mueve) ir(id === visible ? 100 : inicio);
+      };
+
+      fichas.forEach((f) => f.addEventListener('click', () => pon(f.dataset.c!)));
+      puntos.forEach((p) => {
+        p.addEventListener('click', () => senala(p.dataset.n!));
+        p.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') senala(p.dataset.n!); });
+      });
+      rango.addEventListener('input', () => {
+        cancelAnimationFrame(cuadro);
+        if (this.dataset.capa === visible && +rango.value < 98) pon(todos<HTMLElement>('.base.activa')[0]?.dataset.c ?? tecnica, false);
+        pinta();
+      });
+      new ResizeObserver(pinta).observe(marco);
+      pinta();
+    }
+  }
+  customElements.define('capas-obra', CapasObra);
+</script>

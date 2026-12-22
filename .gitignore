@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.env
+# Imágenes de otros autores: solo referencia personal, no se publican
+inspiracion/
+maquetas/capturas/
+capturas/
+# Textos personales de muestra para la guía de estilo: no se publican
+blog-config/Estilo/
+__pycache__/
+pr-entrada.md

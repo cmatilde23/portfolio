@@ -1,0 +1,44 @@
+# Configuración de la entrada semanal del blog.
+# Las claves no van aquí: son secrets de GitHub (ver scripts/weekly_post/README.md).
+
+ia:
+  # Cualquier servicio con API compatible con OpenAI (chat/completions).
+  # Google Gemini, plan gratuito con clave de Google AI Studio:
+  url: https://generativelanguage.googleapis.com/v1beta/openai/
+  # «gemini-flash-latest» apunta siempre al Flash más reciente.
+  # Para ver los modelos disponibles: python scripts/weekly_post/main.py --modelos
+  modelo: gemini-flash-latest
+  # Nombre del secret / variable de entorno con la clave.
+  clave: IA_API_KEY
+  temperatura: 0.6
+
+fuentes:
+  substack_rss: https://matildegomezdearenzana.substack.com/feed
+  zotero_coleccion: Blog
+  # Ventana de la semana: lo añadido en los últimos N días.
+  dias: 7
+  # Tope de texto que se envía a la IA. Si se supera, se recortan
+  # primero los resúmenes de los editores y los subrayados, nunca tus notas.
+  max_caracteres: 60000
+
+entrada:
+  carpeta: src/content/blog
+  palabras_min: 600
+  palabras_max: 900
+  series:
+    - Lo que no se ve
+    - Ordenar el pasado
+    - Museos del futuro
+    - Tartessos
+  zona_horaria: Europe/Madrid
+  # Hora (en Madrid) a la que corre la ejecución programada del domingo.
+  hora: 18
+
+copia:
+  # Se marca cualquier coincidencia de este número de palabras seguidas o más.
+  palabras_seguidas: 12
+  # Una cita literal debe tener menos de este número de palabras.
+  palabras_cita: 15
+  citas_por_fuente: 1
+  # Si la comprobación falla, se pide una versión corregida este número de veces.
+  reintentos: 1

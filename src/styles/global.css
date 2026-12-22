@@ -1,0 +1,46 @@
+:root {
+  --papel: #fff; --tinta: #1d120e; --sepia: #6b5a52; --linea: #d8cfca;
+  --granate: #490b0c; --azul: #a4bcd4; --java: #1d120e; --amarillo: #f3e5c2;
+  --m: clamp(20px, 3.4vw, 52px);
+  --salida: cubic-bezier(.23, 1, .32, 1);
+  --titulos: 'Libre Caslon Condensed Variable', Georgia, serif;
+  --texto: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  /* escala de la silueta de las pestañas */
+  --k: 1;
+}
+*, ::before, ::after { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--papel); color: var(--tinta); font: 400 1.0625rem/1.55 var(--texto); overflow-x: clip; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, .serif { font-family: var(--titulos); font-weight: 400; letter-spacing: -.028em; word-spacing: .08em; line-height: .98; text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--granate); outline-offset: 4px; }
+button, select, input { font: inherit; color: inherit; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.salto { position: absolute; left: -999px; }
+.salto:focus { left: var(--m); top: 8px; background: #fff; padding: 8px 12px; z-index: 20; }
+.prov { justify-self: start; display: inline-block; font-size: .8125rem; line-height: 1.4; color: var(--granate); border-bottom: 1px dashed currentColor; }
+.titular { font-size: clamp(2.9rem, 5.4vw, 5.25rem); }
+.margen { padding-inline: var(--m); }
+
+.accion { display: inline-block; background: var(--granate); color: #fff; text-decoration: none; padding: 13px 22px; transition: transform .16s var(--salida), background-color .16s; }
+.accion:active { transform: scale(.97); }
+@media (hover: hover) { .accion:hover { background: #6b1416; } }
+
+/* Pestaña de carpeta */
+.solapa {
+  --s: shape(from 0 100%, curve to calc(20px * var(--k)) 82% with calc(13px * var(--k)) 100%, line to calc(34px * var(--k)) 16%, curve to calc(52px * var(--k)) 0 with calc(38px * var(--k)) 0, hline to calc(100% - 52px * var(--k)), curve to calc(100% - 34px * var(--k)) 16% with calc(100% - 38px * var(--k)) 0, line to calc(100% - 20px * var(--k)) 82%, curve to 100% 100% with calc(100% - 13px * var(--k)) 100%, close);
+  clip-path: polygon(0 100%, 34px 0, calc(100% - 34px) 0, 100% 100%);
+  clip-path: var(--s);
+}
+/* Navegadores sin shape(): pestaña de bordes rectos */
+@supports not (clip-path: shape(from 0 0, line to 1px 1px, close)) {
+  .solapa { clip-path: polygon(0 100%, 34px 0, calc(100% - 34px) 0, 100% 100%); }
+}
+.tejido { background-image: repeating-linear-gradient(0deg, rgb(0 0 0 / .07) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgb(255 255 255 / .06) 0 1px, transparent 1px 3px); }
+
+@media (max-width: 800px) { :root { --k: .62; } }
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition: none !important; animation: none !important; }
+  html { scroll-behavior: auto; }
+}

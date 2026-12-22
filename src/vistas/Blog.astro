@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Entradas from '../components/Entradas.astro';
+import { series } from '../config';
+import { blogDe, di, idiomaDe, rutas, t } from '../i18n';
+const i = idiomaDe(Astro.url), j = i === 'es' ? 'en' : 'es', L = t[i];
+const blog = await blogDe(i);
+---
+<Base titulo={L.blog} descripcion={i === 'es' ? 'Cuaderno semanal sobre tecnología, arte y patrimonio.' : 'A weekly notebook on technology, art and heritage.'} otra={rutas.blog[j]}>
+  <section class="margen">
+    <h1 class="titular">{L.cuaderno}</h1>
+    <div>
+      <fieldset>
+        <legend class="oculto">{L.serie}</legend>
+        {[L.todas, ...series].map((s, n) => <label><input type="radio" name="serie" value={n ? s : ''} checked={!n} />{di(s, i)}</label>)}
+      </fieldset>
+      <Entradas entradas={blog} nivel="h2" />
+      <p class="nada" role="status" hidden>{L.nada}</p>
+    </div>
+  </section>
+</Base>
+<style>
+  section { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 4vw, 64px); padding-block: 54px 120px; align-items: start; min-height: 60vh; }
+  fieldset { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 22px; margin-bottom: 26px; }
+  label { position: relative; padding: 10px 0; cursor: pointer; text-underline-offset: 6px; }
+  input { position: absolute; opacity: 0; }
+  label:has(:checked) { text-decoration: underline 2px var(--granate); }
+  label:has(:focus-visible) { outline: 2px solid var(--granate); outline-offset: 2px; }
+  .nada { padding: 22px 0; }
+  @media (max-width: 800px) { section { grid-template-columns: minmax(0, 1fr); padding-block: 32px 80px; } }
+</style>
+<script>
+  document.querySelector('fieldset')?.addEventListener('change', (e) => {
+    const s = (e.target as HTMLInputElement).value;
+    const li = [...document.querySelectorAll<HTMLElement>('.entradas li')];
+    li.forEach((l) => (l.hidden = !!s && !l.dataset.series!.split('|').includes(s)));
+    document.querySelector<HTMLElement>('.nada')!.hidden = li.some((l) => !l.hidden);
+  });
+</script>

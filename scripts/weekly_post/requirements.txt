@@ -1,0 +1,3 @@
+pyyaml>=6
+# Zonas horarias en Windows (en Linux ya vienen con el sistema)
+tzdata

@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import Capas from '../components/Capas.astro';
+import Carpetas from '../components/Carpetas.astro';
+import Entradas from '../components/Entradas.astro';
+import Semanas from '../components/Semanas.astro';
+import { ruta } from '../config';
+import { blogDe, idiomaDe, proyectosDe, rutas, t } from '../i18n';
+const i = idiomaDe(Astro.url), j = i === 'es' ? 'en' : 'es', L = t[i];
+const proyectos = await proyectosDe(i), blog = await blogDe(i);
+const anio = blog[0]?.data.fecha.getUTCFullYear();
+const T = {
+  es: {
+    desc: 'Portfolio de Matilde, ingeniera industrial. Imagen técnica, escaneo 3D, BIM y datos para ver, ordenar y mostrar el patrimonio.',
+    h1: 'Hago visible lo que el patrimonio esconde',
+    lema: 'Soy Matilde, ingeniera industrial. Quiero recuperar el pasado, encontrar lo oculto y acercar el arte a cualquier persona.',
+    boton: 'Ver los proyectos', manifiesto: 'Leer el manifiesto', como: 'Cómo trabajo',
+    pasos: [['Ver', 'Infrarrojo, rayos X, escaneo 3D e IA para descubrir lo que no se ve a simple vista.'], ['Ordenar', 'BIM, inventarios y datos para cuidar las colecciones y los edificios que las guardan.'], ['Mostrar', 'Exposiciones virtuales, visualización de datos y divulgación para que llegue a cualquiera.']],
+    cruz: ['Cada cruz es una semana de', 'Las oscuras ya tienen entrada.'],
+  },
+  en: {
+    desc: 'Portfolio of Matilde, industrial engineer. Technical imaging, 3D scanning, BIM and data to see, organise and show heritage.',
+    h1: 'I make visible what heritage hides',
+    lema: 'I’m Matilde, an industrial engineer. I want to recover the past, find what is hidden and bring art closer to anyone.',
+    boton: 'See the projects', manifiesto: 'Read the manifesto', como: 'How I work',
+    pasos: [['See', 'Infrared, X-ray, 3D scanning and AI to discover what the eye can’t see.'], ['Organise', 'BIM, inventories and data to care for collections and the buildings that hold them.'], ['Show', 'Virtual exhibitions, data visualisation and outreach, so that it reaches anyone.']],
+    cruz: ['Each cross is a week of', 'The dark ones already have a post.'],
+  },
+}[i];
+---
+<Base descripcion={T.desc} otra={rutas.inicio[j]}>
+  <section class="portada">
+    <div>
+      <h1>{T.h1}</h1>
+      <p class="lema">{T.lema}</p>
+      <p class="botones"><a class="accion" href="#proyectos">{T.boton}</a> <a class="enlace" href={`${ruta(rutas.sobre[i])}#manifiesto`}>{T.manifiesto}</a></p>
+    </div>
+    <div class="obra"><Capas prioridad /></div>
+  </section>
+
+  <section class="pasos margen" aria-label={T.como}>
+    {T.pasos.map(([h, p]) => <div><h2>{h}</h2><p>{p}</p></div>)}
+  </section>
+
+  <section id="proyectos">
+    <h2 class="titular margen">{L.proyectos}</h2>
+    <Carpetas proyectos={proyectos} />
+  </section>
+
+  <section class="cuaderno margen">
+    <h2 class="titular">{L.cuaderno}</h2>
+    <div>
+      <Semanas escritas={blog.filter((e) => e.data.fecha.getUTCFullYear() === anio).map((e) => e.data.semana)} />
+      <p class="clave">{T.cruz[0]} {anio}. {T.cruz[1]}</p>
+      <Entradas entradas={blog.slice(0, 3)} />
+    </div>
+  </section>
+</Base>
+<style>
+  .portada { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 4vw, 64px); padding: 30px var(--m) 72px; align-items: start; }
+  h1 { font-size: clamp(3.3rem, 7.9vw, 7.75rem); line-height: .94; margin: 54px 0 30px; }
+  .lema { max-width: 25em; margin-bottom: 26px; font-size: 1.125rem; }
+  .botones { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
+  .enlace { text-underline-offset: 5px; text-decoration-thickness: 1px; padding: 10px 0; }
+  .obra { width: 100%; max-width: max(460px, calc((100svh - 330px) * 1.07)); margin-left: auto; }
+  .pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px clamp(28px, 4vw, 64px); padding-block: 40px 104px; }
+  .pasos h2 { font-size: 2.75rem; margin-bottom: 10px; }
+  .pasos p { max-width: 30em; }
+  .cuaderno { padding-block: 96px 104px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
+  .clave { font-size: .9375rem; color: var(--sepia); margin-bottom: 30px; }
+  @media (max-width: 800px) {
+    .portada { grid-template-columns: minmax(0, 1fr); padding-block: 8px 48px; }
+    h1 { margin: 26px 0 18px; font-size: clamp(3.1rem, 15.4vw, 5.25rem); }
+    .obra { max-width: none; }
+    .pasos { grid-template-columns: 1fr; padding-block: 16px 72px; }
+    .cuaderno { grid-template-columns: minmax(0, 1fr); padding-block: 72px; }
+  }
+</style>

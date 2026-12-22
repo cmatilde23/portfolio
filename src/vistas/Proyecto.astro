@@ -1,0 +1,94 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Capas from '../components/Capas.astro';
+import Panel from '../components/Panel.astro';
+import Hueco from '../components/Hueco.astro';
+import Provisional from '../components/Provisional.astro';
+import Fases from '../components/Fases.astro';
+import Pantallas from '../components/Pantallas.astro';
+import EsquemaBim from '../components/EsquemaBim.astro';
+import Flujo from '../components/Flujo.astro';
+import Cartela from '../components/Cartela.astro';
+import { colores, ruta } from '../config';
+import { di, idiomaDe, partes, proyectosDe, rutas, slug, t } from '../i18n';
+
+interface Props { p: CollectionEntry<'proyectos'>; sig: CollectionEntry<'proyectos'> }
+const { p, sig } = Astro.props;
+const i = idiomaDe(Astro.url), j = i === 'es' ? 'en' : 'es', L = t[i];
+const gemelo = (await proyectosDe(j)).some((q) => slug(q.id) === slug(p.id));
+const { Content, headings } = await render(p);
+const d = p.data;
+// La plantilla es la misma para todos: si falta un apartado, el sitio no se construye.
+const apartados = headings.filter((h) => h.depth === 2);
+if (apartados.map((h) => h.text).join() !== partes[i].join()) {
+  throw new Error(`${p.id}: los apartados (##) deben ser, en este orden: ${partes[i].join(', ')}. Hay: ${apartados.map((h) => h.text).join(', ')}`);
+}
+const c = colores[d.color], cs = colores[sig.data.color];
+---
+<Base titulo={d.titulo} descripcion={d.resumen} otra={rutas.proyectos[j] + (gemelo ? `${slug(p.id)}/` : '')}>
+  <article>
+    <header class="carpeta" style={`--f:${c.fondo};--t:${c.texto}`}>
+      <p class="solapa">{di(d.tipo, i)}</p>
+      <div class="cuerpo tejido">
+        <h1>{d.titulo}</h1>
+        <div class="datos">
+          <p class="resumen">{d.resumen}</p>
+          <dl><div><dt>{L.pasos}</dt><dd>{d.pasos.map((x) => di(x, i)).join(', ')}</dd></div><div><dt>{L.estado}</dt><dd>{d.estado}</dd></div></dl>
+        </div>
+        <nav aria-label={L.apartados}>{apartados.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}</nav>
+      </div>
+    </header>
+    <div class="texto margen"><Content components={{ Capas, Panel, Hueco, Provisional, Fases, Pantallas, EsquemaBim, Flujo, Cartela }} /></div>
+  </article>
+  <a class="siguiente" href={ruta(`${rutas.proyectos[i]}${slug(sig.id)}/`)} style={`--f:${cs.fondo};--t:${cs.texto}`}>
+    <span class="solapa">{L.siguiente}</span>
+    <span class="cuerpo tejido serif">{sig.data.titulo}</span>
+  </a>
+</Base>
+<style>
+  .solapa { background: var(--f); color: var(--t); width: max-content; height: 56px; padding: 4px calc(60px * var(--k)) 0; margin: 0 0 -1px 3vw; display: flex; align-items: center; font-weight: 500; position: relative; z-index: 1; }
+  .carpeta { padding-top: 34px; }
+  .cuerpo { background-color: var(--f); color: var(--t); padding: clamp(36px, 5vw, 72px) var(--m) 22px; }
+  .cuerpo :focus-visible { outline-color: currentColor; }
+  h1 { font-size: clamp(2.9rem, 6.4vw, 6.4rem); line-height: .94; max-width: 13em; }
+  .datos { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 28px clamp(28px, 6vw, 96px); margin-top: 36px; }
+  .resumen { font-size: 1.25rem; line-height: 1.45; max-width: 34em; }
+  dl { display: grid; gap: 8px; align-content: start; }
+  dl div { display: grid; grid-template-columns: 4.5em 1fr; }
+  dd { font-weight: 550; }
+  nav { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 40px; }
+  nav a { padding: 11px 0; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+
+  .texto { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(28px, 4vw, 64px); row-gap: 18px; padding-block: 72px 110px; }
+  .texto > :global(*) { grid-column: 2; max-width: 38em; min-width: 0; }
+  .texto > :global(h2) { grid-column: 1; font-size: clamp(2.2rem, 3.2vw, 3rem); margin-top: 56px; scroll-margin-top: 24px; }
+  .texto > :global(h2 + *) { margin-top: 64px; }
+  .texto > :global(:is(.ancho, capas-obra)) { grid-column: 1 / -1; max-width: none; margin-block: 24px; }
+  .texto > :global(capas-obra.capas) { margin-top: 0; }
+  .texto > :global(:is(ul, ol):not(.ancho)) { padding-left: 1.2em; }
+  .texto > :global(:is(ul, ol):not(.ancho) li + li) { margin-top: 8px; }
+  .texto > :global(:is(ul, ol) li::marker) { color: var(--granate); font-weight: 600; }
+  .texto :global(strong) { font-weight: 620; }
+  .texto > :global(p:has(> img)) { grid-column: 1 / -1; max-width: none; margin-block: 24px 0; }
+  .texto :global(p > img) { width: 100%; height: auto; max-height: 78svh; object-fit: cover; }
+  .texto > :global(table) { grid-column: 1 / -1; max-width: none; display: block; overflow-x: auto; border-collapse: collapse; margin-block: 20px; }
+  .texto > :global(table :is(th, td)) { text-align: left; vertical-align: top; padding: 12px 24px 12px 0; border-top: 1px solid var(--linea); min-width: 13em; }
+  .texto > :global(table th) { font-weight: 600; border: 0; }
+
+  @media (min-width: 801px) { .texto > :global(table:not(:has(th:nth-child(3)))) { grid-column: 2; } }
+
+  .siguiente { display: block; text-decoration: none; margin-bottom: 72px; }
+  .siguiente .cuerpo { display: block; font-size: clamp(2.4rem, 4.6vw, 4.5rem); padding-block: 40px 72px; }
+  @media (hover: hover) { .siguiente:hover .cuerpo { text-decoration: underline 2px; text-underline-offset: 10px; } }
+  @media (max-width: 800px) {
+    .datos { grid-template-columns: 1fr; }
+    .texto { grid-template-columns: minmax(0, 1fr); padding-block: 44px 80px; }
+    .texto > :global(*), .texto > :global(h2), .texto > :global(table) { grid-column: 1; }
+    .texto > :global(h2) { margin-top: 36px; }
+    /* En móvil la tabla cabe sin desplazarse. */
+    .texto > :global(table) { display: table; width: 100%; font-size: .9375rem; line-height: 1.4; }
+    .texto > :global(table :is(th, td)) { min-width: 0; padding-right: 12px; }
+    .texto > :global(h2 + *) { margin-top: 0; }
+  }
+</style>

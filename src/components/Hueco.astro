@@ -1,0 +1,13 @@
+---
+/** Sitio reservado para una imagen que aún no existe. */
+interface Props { texto: string; proporcion?: string }
+import { idiomaDe, t } from '../i18n';
+const { texto, proporcion = '16 / 9' } = Astro.props;
+---
+<div class="hueco ancho" style={`aspect-ratio:${proporcion}`}><span class="prov">{t[idiomaDe(Astro.url)].pendiente}</span><p>{texto}</p></div>
+<style>
+  .hueco { display: flex; flex-direction: column; justify-content: end; align-items: start; gap: 6px; padding: 20px; min-height: 200px; max-height: 440px; width: 100%; border: 1px dashed var(--granate);
+    background: linear-gradient(#f1ebe8 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, #f1ebe8 1px, transparent 1px) 0 0 / 24px 24px; }
+  .prov, p { background: #fff; }
+  p { max-width: 44ch; }
+</style>

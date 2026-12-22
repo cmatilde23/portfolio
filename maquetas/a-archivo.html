@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maqueta A, El archivo</title>
+<style>
+@font-face{font-family:Caslon;src:url(assets/libre-caslon-condensed-latin-wght-normal.woff2);font-weight:400 700;font-display:swap}
+@font-face{font-family:Hanken;src:url(assets/hanken-grotesk-latin-wght-normal.woff2);font-weight:100 900;font-display:swap}
+:root{
+  --papel:#fff; --tinta:#1d120e; --sepia:#6b5a52;
+  --merlot:#490b0c; --placido:#a4bcd4; --espinaca:#909b4d; --amarillo:#f3e5c2; --tierra:#462e24; --java:#1d120e;
+  --m:clamp(20px,3.4vw,52px); --salida:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--papel);color:var(--tinta);font:400 17px/1.5 Hanken,sans-serif;overflow-x:hidden}
+a{color:inherit}
+h1,h2,.serif{font-family:Caslon,Georgia,serif;font-weight:400;letter-spacing:-.028em;line-height:.94;text-wrap:balance}
+:focus-visible{outline:2px solid var(--merlot);outline-offset:4px}
+.prov{justify-self:start;font-size:13px;color:var(--merlot);border-bottom:1px dashed currentColor;display:inline-block;line-height:1.4}
+.salto{position:absolute;left:-999px}.salto:focus{left:var(--m);top:8px;background:#fff;padding:8px;z-index:20}
+
+header{display:flex;justify-content:space-between;align-items:baseline;padding:22px var(--m) 0;gap:24px}
+header .nombre{font-size:30px;text-decoration:none}
+nav{display:flex;gap:28px;font-size:16px}
+nav a,.enlace{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .2s var(--salida);padding:8px 0}
+@media(hover:hover){nav a:hover{background-size:100% 1px}}
+
+/* ---- Portada ---- */
+.portada{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,64px);padding:30px var(--m) 64px;align-items:start}
+.portada h1{font-size:clamp(54px,7.9vw,124px);margin:54px 0 30px}
+.portada p.lema{max-width:25em;margin-bottom:26px;font-size:18px}
+.accion{display:inline-block;background:var(--merlot);color:#fff;text-decoration:none;padding:13px 22px;margin-right:18px;transition:transform .16s var(--salida),background-color .16s}
+.accion:active{transform:scale(.97)}
+@media(hover:hover){.accion:hover{background:#6b1416}}
+
+/* Pestañas de carpeta */
+.solapa{--s:shape(from 0 100%,curve to 20px 82% with 13px 100%,line to 34px 16%,curve to 52px 0 with 38px 0,hline to calc(100% - 52px),curve to calc(100% - 34px) 16% with calc(100% - 38px) 0,line to calc(100% - 20px) 82%,curve to 100% 100% with calc(100% - 13px) 100%,close);
+  clip-path:polygon(0 100%,34px 0,calc(100% - 34px) 0,100% 100%);clip-path:var(--s)}
+
+.capas{--hoja:var(--placido);width:100%;max-width:max(460px,calc((100svh - 278px)*1.07));margin-left:auto}
+.capas[data-capa=vis]{--hoja:var(--merlot)} .capas[data-capa=xray]{--hoja:var(--java)}
+.fichas{display:flex;padding-left:12px}
+.fichas button{font:500 16px Hanken,sans-serif;border:0;height:46px;padding:0 44px;cursor:pointer;margin-right:-22px;position:relative;margin-top:8px;transition:margin .2s var(--salida),height .2s var(--salida)}
+.fichas button[data-c=vis]{background:var(--merlot);color:#fff;z-index:1}
+.fichas button[data-c=irr]{background:var(--placido);color:var(--tinta);z-index:2}
+.fichas button[data-c=xray]{background:var(--java);color:#fff;z-index:1}
+.fichas button[aria-pressed=true]{z-index:4;margin-top:0;height:54px}
+.fichas button:focus-visible{outline:0;text-decoration:underline 2px;text-underline-offset:5px}
+.hoja{background:var(--hoja);padding:14px;transition:background-color .25s;position:relative;z-index:3}
+.marco{position:relative;aspect-ratio:1800/1682;overflow:hidden;background:#222}
+.marco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none}
+.marco .base{opacity:0;transition:opacity .25s}.capas[data-capa=irr] .base.irr,.capas[data-capa=xray] .base.xray,.capas[data-capa=vis] .base.irr{opacity:1}
+.marco svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.marco input{position:absolute;inset:0 -22px;width:calc(100% + 44px);height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y;-webkit-appearance:none;appearance:none}
+.marco input::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:1000px}
+.marco:has(input:focus-visible){outline:3px solid var(--merlot);outline-offset:3px}
+.cartela{display:grid;grid-template-columns:1fr auto;gap:6px 28px;padding:14px 0 0;font-size:15px;line-height:1.45}
+.cartela .obs{min-height:3em;max-width:34em}
+.cartela .ficha{color:var(--sepia);grid-column:1/-1;font-size:14px}
+
+/* ---- Archivador ---- */
+.archivo{padding-top:34px}
+.archivo>h2,.cuaderno h2{font-size:clamp(44px,5.4vw,84px);padding:0 var(--m)}
+.cajon{list-style:none;padding:0;margin-top:20px}
+.carpeta{--f:var(--merlot);--t:#fff;position:relative;color:var(--t);isolation:isolate;margin-top:-74px}
+.carpeta:first-child{margin-top:84px}
+.carpeta a{display:block;text-decoration:none;position:relative;outline-offset:-8px}
+.carpeta .solapa{background:var(--f);width:min(var(--w,30vw),calc(100% - 20px));min-width:max-content;margin-left:var(--x,6vw);height:74px;padding:0 64px;display:flex;align-items:center;position:relative;z-index:2;margin-bottom:-1px}
+.carpeta .solapa .serif{font-size:clamp(27px,2.9vw,44px);line-height:1;padding-top:4px}
+.carpeta .cuerpo{background-color:var(--f);position:relative;z-index:2;display:grid;grid-template-columns:8em minmax(0,34em);gap:24px;padding:20px var(--m) 114px;min-height:212px;
+  background-image:repeating-linear-gradient(0deg,rgb(0 0 0/.07) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgb(255 255 255/.06) 0 1px,transparent 1px 3px)}
+.carpeta:last-child .cuerpo{padding-bottom:110px}
+.copia{position:absolute;z-index:1;right:var(--cx,8vw);top:8px;width:clamp(130px,17vw,250px);aspect-ratio:5/4;background:#fff;padding:8px 8px 8px;transform:translateY(0);transition:transform .32s var(--salida);border:1px solid rgb(29 18 14/.25)}
+.copia img{width:100%;height:100%;object-fit:cover;display:block}
+.copia.vacia{display:grid;place-items:center;text-align:center;font-size:14px;color:var(--merlot)}
+@media(hover:hover){.carpeta a:hover .copia{transform:translateY(-62%)}}
+.carpeta a:focus-visible .copia{transform:translateY(-62%)}
+.carpeta a:focus-visible{outline:3px solid #fff}
+
+/* ---- Cuaderno ---- */
+.cuaderno{padding:96px 0 104px;display:grid;grid-template-columns:5fr 6fr;gap:clamp(28px,4vw,64px);align-items:start}
+.cuaderno .der{padding:0 var(--m) 0 0}
+.semanas{display:grid;grid-template-columns:repeat(26,1fr);gap:4px;margin-bottom:10px;color:var(--merlot)}
+.semanas svg{width:100%;aspect-ratio:1;opacity:.2}.semanas .hecha{opacity:1}
+.entrada{display:grid;grid-template-columns:auto 1fr;gap:4px 24px;padding:22px 0;border-top:1px solid var(--tinta);text-decoration:none;align-items:baseline}
+.entradas{margin-top:34px;border-bottom:1px solid var(--tinta)}
+.entrada .serif{font-size:34px}
+.entrada span:last-child{grid-column:2;color:var(--sepia)}
+@media(hover:hover){.entrada:hover .serif{color:var(--merlot);text-decoration:underline 1px;text-underline-offset:6px}}
+footer{background:var(--merlot);color:#fff;padding:64px var(--m) 40px;display:grid;grid-template-columns:5fr 6fr;gap:40px}
+footer .serif{font-size:clamp(44px,5.4vw,84px)}
+footer p+p{margin-top:12px}footer small{font-size:14px;color:#e6cfc9;display:block;margin-top:36px;grid-column:1/-1;max-width:80ch}
+footer .prov{justify-self:start;color:#f3e5c2}
+
+@media(max-width:800px){
+  header{flex-wrap:wrap;gap:2px 20px}nav{gap:20px;width:100%;justify-content:space-between}
+  .portada{grid-template-columns:minmax(0,1fr);padding-top:8px;padding-bottom:44px}.portada h1{margin:26px 0 18px;font-size:clamp(52px,15.4vw,84px)}
+  .capas{max-width:none}.solapa{--s:shape(from 0 100%,curve to 12px 82% with 8px 100%,line to 20px 16%,curve to 32px 0 with 23px 0,hline to calc(100% - 32px),curve to calc(100% - 20px) 16% with calc(100% - 23px) 0,line to calc(100% - 12px) 82%,curve to 100% 100% with calc(100% - 8px) 100%,close)}
+  .fichas{padding-left:0;margin-left:-14px}.fichas button{padding:0 30px;margin-right:-12px;font-size:16px}
+  .hoja{margin:0 calc(var(--m)*-1);padding:10px}
+  .cartela{grid-template-columns:1fr}
+  .carpeta{margin-top:-60px}.carpeta:first-child{margin-top:72px}
+  .carpeta .solapa{margin-left:0;width:max-content;height:60px;padding:0 34px}
+  .carpeta .solapa .serif{font-size:25px}.carpeta .cuerpo{grid-template-columns:1fr;gap:4px;padding:14px var(--m) 104px;align-content:start}
+  .copia{right:14px;top:-24px;width:104px;padding:5px}
+  .cuaderno{grid-template-columns:1fr;padding:72px 0}.cuaderno .der{padding:0 var(--m)}.semanas{grid-template-columns:repeat(13,1fr)}
+  footer{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="salto" href="#proyectos">Ir a los proyectos</a>
+<header>
+  <a class="nombre serif" href="#">Matilde</a>
+  <nav aria-label="Principal"><a href="#proyectos">Proyectos</a><a href="#blog">Blog</a><a href="#contacto">Sobre mí</a><a href="#" lang="en">English</a></nav>
+</header>
+
+<main>
+<section class="portada">
+  <div>
+    <h1>Hago visible lo que el patrimonio esconde</h1>
+    <p class="lema">Soy Matilde, ingeniera industrial. Uso imagen técnica, escaneo 3D, BIM y datos para estudiar el arte, ordenarlo y enseñarlo.</p>
+    <a class="accion" href="#proyectos">Ver los proyectos</a> <span class="prov">Texto provisional</span>
+  </div>
+
+  <div class="capas" data-capa="irr">
+    <div class="fichas" role="group" aria-label="Capa que se compara">
+      <button class="solapa" data-c="vis" aria-pressed="false">Visible</button>
+      <button class="solapa" data-c="irr" aria-pressed="true">Infrarrojo</button>
+      <button class="solapa" data-c="xray" aria-pressed="false">Rayos X</button>
+    </div>
+    <div class="hoja"><div class="marco">
+      <img class="base irr" src="assets/memling-irr.webp" alt="" draggable="false">
+      <img class="base xray" src="assets/memling-xray.webp" alt="" draggable="false">
+      <img class="arriba" src="assets/memling-vis.webp" draggable="false" alt="La Virgen con el Niño entre santa Catalina y santa Bárbara, con dos ángeles músicos y un donante, pintura de Hans Memling">
+      <svg aria-hidden="true"><path class="corte" fill="none" stroke="#fff" stroke-width="1.5"/><g class="flechas" stroke="#fff" stroke-width="1.6" fill="none"><path d="M-3 -5l-5 5 5 5M5 -5l5 5 -5 5"/></g></svg>
+      <input type="range" min="0" max="100" step="1" value="46" aria-label="Cuánto se ve de la pintura visible frente a la capa técnica">
+    </div></div>
+    <div class="cartela">
+      <p class="obs" aria-live="polite"></p>
+      <p class="ficha">Hans Memling, La Virgen con el Niño y las santas Catalina y Bárbara, hacia 1480. The Metropolitan Museum of Art, 14.40.634 (CC0). Imagen provisional.</p>
+    </div>
+  </div>
+</section>
+
+<section class="archivo" id="proyectos">
+  <h2>Proyectos</h2>
+  <ul class="cajon">
+    <li class="carpeta" style="--f:#490b0c;--x:4vw;--cx:9vw"><a href="#"><figure class="copia" style="margin:0"><img src="assets/memling-irr.webp" alt=""></figure><div class="solapa"><span class="serif">Capas, para la web del Prado</span></div><div class="cuerpo"><span>Propuesta</span><span>Cómo mostrar en la web lo que el infrarrojo y los rayos X revelan de una pintura.</span></div></a></li>
+    <li class="carpeta" style="--f:#a4bcd4;--t:#1d120e;--x:38vw;--xm:14vw;--cx:5vw;--cxm:72vw"><a href="#"><figure class="copia" style="margin:0"><img src="assets/church.webp" alt=""></figure><div class="solapa"><span class="serif">Inventario vivo de un edificio</span></div><div class="cuerpo"><span>Académico</span><span>Las piezas de un edificio religioso, con su estado y su riesgo, estancia por estancia. TFM de BIM.</span></div></a></li>
+    <li class="carpeta" style="--f:#909b4d;--t:#1d120e;--x:14vw;--xm:4vw;--cx:22vw"><a href="#"><figure class="copia" style="margin:0"><img src="assets/velvet.webp" alt=""></figure><div class="solapa"><span class="serif">Textiles históricos que se tocan</span></div><div class="cuerpo"><span>En curso</span><span>Digitalización y réplica táctil con fotogrametría, Gaussian Splatting, IA y un mapa de incertidumbre.</span></div></a></li>
+    <li class="carpeta" style="--f:#f3e5c2;--t:#1d120e;--x:36vw;--xm:18vw;--cx:6vw;--cxm:70vw"><a href="#"><figure class="copia" style="margin:0"><img src="assets/claustro.webp" alt=""></figure><div class="solapa"><span class="serif">De edificio histórico a hotel</span></div><div class="cuerpo"><span>Propuesta</span><span>Un caso ideal en ocho fases: una cadena hotelera restaura y abre un edificio protegido.</span></div></a></li>
+    <li class="carpeta" style="--f:#462e24;--x:24vw;--xm:6vw;--cx:11vw"><a href="#"><figure class="copia" style="margin:0"><img src="assets/carriazo.webp" alt=""></figure><div class="solapa"><span class="serif">Tartessos, exposición y catálogo</span></div><div class="cuerpo"><span>Propuesta</span><span>Una muestra donde la tecnología enseña lo que las piezas no dejan ver.</span></div></a></li>
+    <li class="carpeta" style="--f:#1d120e;--x:6vw;--xm:0vw;--cx:20vw"><a href="#"><figure class="copia vacia" style="margin:0">Imagen<br>pendiente</figure><div class="solapa"><span class="serif">Un mundo inventado</span></div><div class="cuerpo"><span>Propuesta</span><span>Dossier artístico, revista y colección de ropa de un mismo universo.</span></div></a></li>
+  </ul>
+</section>
+
+<section class="cuaderno" id="blog">
+  <h2>Cuaderno de cada semana</h2>
+  <div class="der">
+    <div class="semanas" role="img" aria-label="Dos de cincuenta y dos semanas escritas"></div>
+    <p style="font-size:15px;color:var(--sepia)">Cada cruz es una semana del año. Las oscuras ya tienen entrada.</p>
+    <div class="entradas">
+      <a class="entrada" href="#"><span class="serif">Semana 2</span><span class="prov">Entrada de ejemplo</span><span>Qué se aprende al registrar tres imágenes del mismo cuadro</span></a>
+      <a class="entrada" href="#"><span class="serif">Semana 1</span><span class="prov">Entrada de ejemplo</span><span>Por qué un inventario empieza por las estancias</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contacto">
+  <p class="serif">Escríbeme</p>
+  <div><p><span class="prov">Correo y LinkedIn pendientes</span></p><p>Máster de investigación en ingeniería, Universidad de Extremadura. Máster de gestión de activos y BIM, Universidad de Zaragoza.</p></div>
+  <small>Imágenes provisionales: Memling, terciopelo de Felipe II y sección de Sant'Andrea al Quirinale, The Met (CC0). Claustro del Parador de Plasencia, Zarateman (CC0). Bronce Carriazo, Ángel M. Felicísimo (CC BY 2.0).</small>
+</footer>
+
+<script>
+const c=document.querySelector('.capas'),m=c.querySelector('.marco'),r=m.querySelector('input'),top_=m.querySelector('.arriba'),corte=m.querySelector('.corte'),fl=m.querySelector('.flechas'),obs=c.querySelector('.obs');
+const txt={vis:'Lo que se ve en la sala. Arrastra sobre la imagen para abrir la capa de debajo.',irr:'Infrarrojo: sin las hojas, la pérgola queda desnuda, y en los mantos aparecen trazos de dibujo.',xray:'Rayos X: líneas horizontales cruzan toda la tabla. Los bordes rectos son de las placas radiográficas.'};
+let raf;
+function pinta(){const W=m.clientWidth,H=m.clientHeight,x=W*r.value/100,R=Math.min(34,W*.06),a=H/2;
+  // media luna, como el corte de papel de la inspiración: lo visible asoma sobre la capa técnica
+  const d=`M${x} 0V${a-R}A${R} ${R} 0 0 1 ${x} ${a+R}V${H}`;
+  top_.style.clipPath=`path("${d}H0V0Z")`;corte.setAttribute('d',d);fl.setAttribute('transform',`translate(${x+R*.38} ${a})`)}
+function ir(v){cancelAnimationFrame(raf);const de=+r.value,t0=performance.now();
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){r.value=v;return pinta()}
+  (function f(t){const k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-Math.max(0,k),4);r.value=de+(v-de)*e;pinta();if(k<1)raf=requestAnimationFrame(f)})(t0)}
+function capa(k,mueve=true){c.dataset.capa=k;c.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==k));obs.textContent=txt[k];if(mueve)ir(k=='vis'?100:46)}
+c.querySelectorAll('button').forEach(b=>b.onclick=()=>capa(b.dataset.c));
+r.oninput=()=>{cancelAnimationFrame(raf);if(c.dataset.capa=='vis'&&r.value<98)capa('irr',false);pinta()};
+new ResizeObserver(pinta).observe(m);capa('irr',false);pinta();
+document.querySelector('.semanas').innerHTML=Array.from({length:52},(_,i)=>`<svg class="${i<2?'hecha':''}" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`).join('');
+</script>
+</body>
+</html>

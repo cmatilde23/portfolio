@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maqueta B, Estratos</title>
+<style>
+@font-face{font-family:ArchivoV;src:url(assets/archivo-latin-wdth-normal.woff2);font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--vino:#490b0c;--lima:#b2aa2d;--crema:#f8f5dc;--azul:#8caed4;--m:clamp(20px,3.4vw,52px);--salida:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:#fff;color:var(--vino);font:350 17px/1.5 ArchivoV,sans-serif;overflow-x:hidden}
+a{color:inherit}
+h1,h2,h3,.tit{font-weight:700;font-stretch:62%;letter-spacing:-.005em;line-height:.95;text-wrap:balance}
+:focus-visible{outline:2px solid var(--vino);outline-offset:4px}
+.prov{font-size:14px;border-bottom:1px dashed currentColor;display:inline-block;line-height:1.4}
+header{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:baseline;padding:22px var(--m);gap:24px}
+header .tit{font-size:32px;text-decoration:none}
+nav{display:flex;gap:28px;font-size:16px}nav a{text-decoration:none;padding:8px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .2s var(--salida)}
+@media(hover:hover){nav a:hover{background-size:100% 1px}}
+
+.hero{position:relative;height:max(690px,calc(100svh - 76px));margin-top:-84px;padding-top:84px;overflow:hidden}
+.hero svg.corte{position:absolute;inset:0;width:100%;height:100%}
+.hero .texto{position:relative;z-index:3;padding:34px var(--m) 0;max-width:calc(var(--m) + 500px);pointer-events:none}
+.hero .texto a{pointer-events:auto}
+.hero h1{font-size:clamp(56px,6.1vw,92px);margin-bottom:20px}
+.hero p{max-width:25em;margin-bottom:18px;font-weight:300;font-size:19px}
+.mando{padding:14px var(--m) 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mando button{font:500 16px ArchivoV;border:1px solid var(--vino);background:#fff;color:var(--vino);padding:11px 16px;cursor:pointer;transition:background-color .16s,color .16s,transform .16s var(--salida)}
+.mando button:active{transform:scale(.97)}
+.mando button[aria-pressed=true]{background:var(--vino);color:#fff}
+.mando label{display:flex;gap:12px;align-items:center;background:#fff;padding:8px 14px;margin-left:auto;min-height:46px}
+input[type=range]{accent-color:var(--vino);width:200px;height:28px}
+.ficha{padding:14px var(--m) 0;font-size:14px;max-width:92ch}
+.accion{display:inline-block;background:var(--lima);color:var(--vino);font-weight:600;text-decoration:none;padding:12px 20px;margin-right:16px}
+
+.proy{position:relative;padding:110px 0 60px}
+.proy h2,.blog h2{font-size:clamp(48px,5.4vw,84px);padding:0 var(--m)}
+.columna{position:relative;margin-top:36px}
+.columna svg{position:absolute;inset:0;width:100%;height:100%}
+.columna ol{list-style:none;padding:0;position:relative;z-index:2}
+.columna li{height:214px}
+.columna a{display:block;height:100%;text-decoration:none;padding:34px 0 0 var(--m);width:46%}
+.columna .tit{font-size:clamp(30px,3vw,46px);display:block;margin-bottom:8px}
+.columna a span:not(.tit){display:block;font-weight:300}
+.columna a span.tipo{font-weight:600;font-size:15px;margin-bottom:6px}
+.banda{transition:opacity .25s}.columna:has(a:hover) .banda:not(.on),.columna:has(a:focus-visible) .banda:not(.on){opacity:.28}
+@media(hover:hover){.columna a:hover .tit{text-decoration:underline 2px;text-underline-offset:5px}}
+
+.blog{background:var(--lima);padding:88px 0 92px;margin-top:60px}
+.blog .in{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.semanas{display:grid;grid-template-columns:repeat(26,1fr);gap:5px;padding:0 var(--m);color:var(--crema);margin-bottom:44px}
+.semanas svg{aspect-ratio:1;width:100%;opacity:.5}.semanas .h{opacity:1;color:var(--vino)}
+.ent{display:block;text-decoration:none;padding:16px 0;border-top:1px solid;margin-right:var(--m)}.ent .tit{font-size:30px;display:inline-block;margin-right:14px}
+footer{background:var(--vino);color:var(--crema);padding:64px var(--m) 40px}footer .tit{font-size:clamp(48px,5.4vw,84px);margin-bottom:18px}footer p{max-width:60ch;margin-bottom:12px}footer small{font-size:14px;display:block;margin-top:30px;max-width:90ch}
+@media(max-width:800px){
+  header{flex-wrap:wrap;gap:0 20px}nav{width:100%;justify-content:space-between;gap:16px}
+  .hero{height:auto;margin-top:0;padding-top:0}.hero svg.corte{position:relative;height:104vw;display:block;margin-top:-30px}
+  .hero .texto{padding-top:14px;max-width:none}.hero h1{font-size:clamp(50px,15vw,80px)}
+  .mando{padding:14px var(--m) 0;gap:8px}.mando button{padding:11px 11px;font-size:15px}.mando label{margin:0;padding:6px 0;width:100%}.mando input{flex:1}
+  .proy{padding-top:72px}.columna li{height:236px}.columna a{width:66%;padding-top:30px;padding-right:12px}.columna a span:not(.tit){font-size:16px;line-height:1.4}
+  .blog .in{grid-template-columns:1fr}.ent{margin:0 var(--m)}.semanas{grid-template-columns:repeat(13,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><a class="tit" href="#">Matilde</a><nav aria-label="Principal"><a href="#proyectos">Proyectos</a><a href="#blog">Blog</a><a href="#contacto">Sobre mí</a><a href="#" lang="en">English</a></nav></header>
+<main>
+<section class="hero">
+  <div class="texto">
+    <h1>Hago visible lo que el patrimonio esconde</h1>
+    <p>Soy Matilde, ingeniera industrial. Uso imagen técnica, escaneo 3D, BIM y datos para estudiar el arte, ordenarlo y enseñarlo.</p>
+    <a class="accion" href="#proyectos">Ver los proyectos</a><span class="prov">Texto provisional</span>
+  </div>
+  <svg class="corte" role="img" aria-label="Una pintura de Hans Memling cortada en tres estratos: luz visible, infrarrojo y rayos X"></svg>
+</section>
+  <div class="mando" role="group" aria-label="Capas">
+    <button data-k="todas" aria-pressed="true">Las tres</button><button data-k="vis" aria-pressed="false">Visible</button><button data-k="irr" aria-pressed="false">Infrarrojo</button><button data-k="xray" aria-pressed="false">Rayos X</button>
+    <label>Profundidad <input type="range" min="0" max="100" value="50"></label>
+  </div>
+<p class="ficha">Hans Memling, La Virgen con el Niño y las santas Catalina y Bárbara, hacia 1480. The Metropolitan Museum of Art, 14.40.634 (CC0). Imagen provisional.</p>
+
+<section class="proy" id="proyectos">
+  <h2>Proyectos</h2>
+  <div class="columna"><svg aria-hidden="true"></svg><ol>
+    <li><a href="#"><span class="tipo">Propuesta</span><span class="tit">Capas, para la web del Prado</span><span>Lo que el infrarrojo y los rayos X revelan de una pintura.</span></a></li>
+    <li><a href="#"><span class="tipo">Académico</span><span class="tit">Inventario vivo de un edificio</span><span>Cada pieza, su estado y su riesgo, por estancia.</span></a></li>
+    <li><a href="#"><span class="tipo">En curso</span><span class="tit">Textiles históricos que se tocan</span><span>Réplica táctil y mapa de incertidumbre.</span></a></li>
+    <li><a href="#"><span class="tipo">Propuesta</span><span class="tit">De edificio histórico a hotel</span><span>Un caso ideal en ocho fases.</span></a></li>
+    <li><a href="#"><span class="tipo">Propuesta</span><span class="tit">Tartessos, exposición y catálogo</span><span>Tecnología para enseñar lo oculto.</span></a></li>
+    <li><a href="#"><span class="tipo">Propuesta</span><span class="tit">Un mundo inventado</span><span>Dossier, revista y colección de ropa.</span></a></li>
+  </ol></div>
+</section>
+
+<section class="blog" id="blog">
+  <div class="semanas" role="img" aria-label="Dos de cincuenta y dos semanas escritas"></div>
+  <div class="in"><h2>Cada cruz, una semana</h2><div>
+    <a class="ent" href="#"><span class="tit">Semana 2</span><span class="prov">Entrada de ejemplo</span><br>Qué se aprende al registrar tres imágenes del mismo cuadro</a>
+    <a class="ent" href="#"><span class="tit">Semana 1</span><span class="prov">Entrada de ejemplo</span><br>Por qué un inventario empieza por las estancias</a>
+  </div></div>
+</section>
+</main>
+<footer id="contacto"><p class="tit">Escríbeme</p><p><span class="prov">Correo y LinkedIn pendientes</span></p><p>Máster de investigación en ingeniería, Universidad de Extremadura. Máster de gestión de activos y BIM, Universidad de Zaragoza.</p>
+<small>Imágenes provisionales: Memling, terciopelo de Felipe II y sección de Sant'Andrea al Quirinale, The Met (CC0). Claustro del Parador de Plasencia, Zarateman (CC0). Bronce Carriazo, Ángel M. Felicísimo (CC BY 2.0).</small></footer>
+
+<script>
+const $=(s,e=document)=>e.querySelector(s),sig=x=>1/(1+Math.exp(-x));
+const linea=(f,W,a=0,b=1)=>{let p='';for(let i=0;i<=80;i++){const t=a+(b-a)*i/80;p+=(i?'L':'M')+(t*W).toFixed(1)+' '+f(t).toFixed(1)}return p};
+const zona=(f,g,W)=>linea(f,W)+linea(g,W,1,0).replace('M','L')+'Z';
+// ---- corte estratigráfico de la portada
+const sv=$('.hero svg'),r=$('.mando input');let est={f1:.4,f2:.75},raf;
+function monta(){sv.innerHTML=`<defs>${['a','b','c'].map(k=>`<clipPath id="k${k}"><path/></clipPath>`).join('')}</defs>
+ ${[['a','vis'],['b','irr'],['c','xray']].map(([k,n])=>`<g clip-path="url(#k${k})"><image href="assets/memling-${n}.webp" preserveAspectRatio="xMidYMin slice"/></g>`).join('')}
+ <g fill="none" stroke="#490b0c" stroke-width="1.2" class="lin">${'<path/>'.repeat(6)}</g>`}
+function corte(){const W=sv.clientWidth,H=sv.clientHeight,mv=innerWidth<=800;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const top=mv?t=>H*(.24-.17*sig((t-.5)/.13)+.018*Math.sin(t*9)):t=>H*(.83-.69*sig((t-.45)/.075)+.013*Math.sin(t*17)+.01*Math.sin(t*31));
+ const bot=mv?t=>H*(.97-.04*Math.sin(t*5)):t=>H*(.99-.03*t+.012*Math.sin(t*12));
+ const en=(f,s)=>t=>{const k=f<=0?-.05:f>=1?1.1:f;return top(t)+(bot(t)-top(t))*k+(f>0&&f<1?(.028*H*Math.sin(t*7+s)+.01*H*Math.sin(t*19+s*2))*Math.min(1,(bot(t)-top(t))/(H*.4)):0)};
+ const hueco=(s)=>t=>(mv?5:9)+(mv?3:8)*(1+Math.sin(t*8+s))*Math.min(1,t*2);
+ const u1=en(est.f1,0),u2=en(est.f2,2),h1=hueco(0),h2=hueco(2),lim=f=>t=>Math.min(bot(t),Math.max(top(t),f(t)));
+ const P=sv.querySelectorAll('clipPath path');
+ P[0].setAttribute('d',zona(top,lim(t=>u1(t)-h1(t)),W));P[1].setAttribute('d',zona(lim(t=>u1(t)+h1(t)),lim(t=>u2(t)-h2(t)),W));P[2].setAttribute('d',zona(lim(t=>u2(t)+h2(t)),bot,W));
+ const ih=Math.max(W*1682/1800,H+12),iw=ih*1800/1682;sv.querySelectorAll('image').forEach(i=>{i.setAttribute('width',iw);i.setAttribute('height',ih);i.setAttribute('x',(W-iw)*.55);i.setAttribute('y',mv?-10:H*.06);});
+ const L=sv.querySelectorAll('.lin path');
+ [[16,0,1],[34,.8,.4]].forEach(([d,s,q],i)=>L[i].setAttribute('d',linea(t=>top(t)-d*(.5+.5*Math.sin(t*6+s*4))*(mv?.4:1)-3-26*q*Math.max(0,t-.5),W,i?.18:0,1)));
+ L[2].setAttribute('d',linea(lim(u1),W));L[3].setAttribute('d',linea(lim(u2),W));
+ L[4].setAttribute('d',linea(t=>lim(u1)(t)+h1(t)*.6*Math.sin(t*14),W));L[5].setAttribute('d',linea(t=>lim(u2)(t)+h2(t)*.6*Math.sin(t*11+1),W));
+ [[2,est.f1],[4,est.f1],[3,est.f2],[5,est.f2]].forEach(([i,f])=>L[i].style.display=f>0&&f<1?'':'none')}
+function ve(f1,f2){cancelAnimationFrame(raf);const d={...est},t0=performance.now();if(matchMedia('(prefers-reduced-motion:reduce)').matches){est={f1,f2};return corte()}
+ (function f(t){const k=Math.max(0,Math.min(1,(t-t0)/650)),e=1-Math.pow(1-k,4);est={f1:d.f1+(f1-d.f1)*e,f2:d.f2+(f2-d.f2)*e};corte();if(k<1)raf=requestAnimationFrame(f)})(t0)}
+const c01=x=>Math.max(0,Math.min(1,x)),prof=d=>[c01(1.15-1.5*d),c01(1.5-1.5*d)];
+const marca=k=>document.querySelectorAll('.mando button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));
+r.oninput=()=>{cancelAnimationFrame(raf);const[a,b]=prof(r.value/100);est={f1:a,f2:b};corte();marca(r.value<8?'vis':r.value>97?'xray':'todas')};
+document.querySelectorAll('.mando button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;marca(k);if(k=='irr')return ve(0,1);r.value={todas:50,vis:0,xray:100}[k];ve(...prof(r.value/100))});
+// ---- columna estratigráfica de proyectos
+const col=$('.columna'),cs=$('svg',col),lis=[...col.querySelectorAll('li')],im=['memling-vis','church','velvet','claustro','carriazo',null];
+function columna(){const W=col.clientWidth,H=col.clientHeight,x0=W*(innerWidth<=800?.68:.5),w=W-x0,rh=H/lis.length;cs.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const bor=i=>t=>i*rh+(i==0||i==lis.length?.25:1)*(rh*.16*Math.sin(t*5+i*1.7)+rh*.06*Math.sin(t*13+i))-(t-.0)*rh*.12*(i>0);
+ let o='',l='';lis.forEach((_,i)=>{const p=linea(t=>bor(i)(t)+4,w)+linea(t=>bor(i+1)(t)-4,w,1,0).replace('M','L')+'Z';
+  o+=`<clipPath id="p${i}"><path d="${p}"/></clipPath><g class="banda" data-i="${i}" transform="translate(${x0} 0)"><g clip-path="url(#p${i})">${im[i]?`<image href="assets/${im[i]}.webp" x="0" y="${i*rh-rh*.4}" width="${w}" height="${rh*1.8}" preserveAspectRatio="xMidYMid slice"/>`:`<rect y="${i*rh-rh}" width="${w}" height="${rh*3}" fill="#490b0c"/>`}</g></g>`;
+  if(i){const y=i*rh,f=bor(i)(0);l+=`<path d="M0 ${y}H${x0*.62}C${x0*.85} ${y} ${x0*.8} ${f} ${x0} ${f}" fill="none" stroke="#490b0c" stroke-width="1.2"/>`}});
+ cs.innerHTML=o+l;lis.forEach((li,i)=>{const b=cs.querySelector(`[data-i="${i}"]`),a=$('a',li);a.onmouseenter=a.onfocus=()=>b.classList.add('on');a.onmouseleave=a.onblur=()=>b.classList.remove('on')})}
+monta();const todo=()=>{corte();columna()};addEventListener('resize',todo);todo();document.fonts.ready.then(todo);
+$('.semanas').innerHTML=Array.from({length:52},(_,i)=>`<svg class="${i<2?'h':''}" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { ruta } from '../config';
+import { rutas } from '../i18n';
+---
+<Base titulo="Página no encontrada" descripcion="Esta página no existe.">
+  <section class="margen">
+    <h1 class="titular">Esta página no existe</h1>
+    <p>Puede que haya cambiado de sitio.</p>
+    <a class="accion" href={ruta(rutas.proyectos.es)}>Ver los proyectos</a>
+    <p lang="en">This page doesn’t exist. <a href={ruta(rutas.proyectos.en)}>See the projects</a></p>
+  </section>
+</Base>
+<style>
+  section { padding-block: 80px 140px; }
+  p { margin: 24px 0; }
+</style>

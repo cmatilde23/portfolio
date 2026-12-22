@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ruta } from '../config';
+import { di, idiomaDe, rutas, slug, t } from '../i18n';
+interface Props { entradas: CollectionEntry<'blog'>[]; nivel?: 'h2' | 'h3' }
+const { entradas, nivel: Nivel = 'h3' } = Astro.props;
+const i = idiomaDe(Astro.url);
+---
+<ul class="entradas">
+  {entradas.map(({ id, data: d }) => (
+    <li data-series={d.series.join('|')}><a href={ruta(`${rutas.blog[i]}${slug(id)}/`)}>
+      <Nivel>{`${t[i].semana}\u00a0${d.semana}`}</Nivel>
+      <span class="t">{d.titulo}</span>
+      <span class="s">{d.series.map((x) => di(x, i)).join(', ')} {d.ejemplo && <span class="prov">{t[i].ejemplo}</span>}</span>
+    </a></li>
+  ))}
+</ul>
+<style>
+  .entradas { list-style: none; padding: 0; border-bottom: 1px solid; }
+  .entradas:not(:has(li:not([hidden]))) { border: 0; }
+  a { display: grid; grid-template-columns: 7em 1fr; gap: 4px 24px; padding: 22px 0; border-top: 1px solid var(--tinta); text-decoration: none; align-items: baseline; }
+  h2, h3 { font-size: 2.1rem; white-space: nowrap; }
+  .s { grid-column: 2; color: var(--sepia); font-size: .9375rem; }
+  .prov { margin-left: 12px; }
+  @media (hover: hover) { a:hover .t { text-decoration: underline 1px; text-underline-offset: 5px; } }
+  @media (max-width: 480px) { a { grid-template-columns: 1fr; } .s { grid-column: 1; } }
+</style>
