@@ -39,7 +39,7 @@ class IA:
                         continue
                     raise _Saturado(f'La IA respondió con error {e.code}: {detalle}')
                 if e.code == 404:
-                    raise SystemExit(f'El modelo «{self.modelo}» no existe en este servicio. '
+                    raise _NoDisponible(f'El modelo «{(datos or {}).get("model", self.modelo)}» no existe en este servicio. '
                                      f'Mira los disponibles con: python scripts/weekly_post/main.py --modelos\n{detalle}')
                 raise SystemExit(f'La IA respondió con error {e.code}: {detalle}')
         raise _Saturado(f'La IA no respondió después de varios intentos ({self.modelo}).')
@@ -62,6 +62,9 @@ class IA:
             except _Saturado as e:
                 ultimo = e
                 print(f'Aviso: {modelo} está saturado; pruebo con el siguiente modelo.')
+            except _NoDisponible as e:
+                ultimo = e
+                print(f'Aviso: {modelo} no está disponible; pruebo con el siguiente modelo.')
         else:
             raise SystemExit(str(ultimo))
         texto = r['choices'][0]['message']['content'] or ''
@@ -76,6 +79,10 @@ class IA:
 
 class _JsonMalo(SystemExit):
     """La respuesta no se pudo leer como JSON."""
+
+
+class _NoDisponible(SystemExit):
+    """El servicio no ofrece ese modelo."""
 
 
 class _Saturado(SystemExit):
