@@ -12,6 +12,9 @@ from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 
 AGENTE = 'weekly-post/1.0 (+GitHub Actions)'
+# Substack rechaza (403) a los clientes que no parecen un navegador.
+AGENTE_NAVEGADOR = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+                    '(KHTML, like Gecko) Chrome/131.0 Safari/537.36')
 ZOTERO = 'https://api.zotero.org'
 
 
@@ -170,7 +173,8 @@ class Post:
 
 
 def substack(rss: str, desde: datetime) -> list[Post]:
-    cuerpo, _ = _pedir(rss)
+    cuerpo, _ = _pedir(rss, {'User-Agent': AGENTE_NAVEGADOR,
+                             'Accept': 'application/rss+xml, application/xml;q=0.9, */*;q=0.8'})
     raiz = ET.fromstring(cuerpo)
     ns = {'content': 'http://purl.org/rss/1.0/modules/content/'}
     posts = []

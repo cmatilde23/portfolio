@@ -13,6 +13,8 @@ class IA:
     def __init__(self, cfg: dict):
         self.url = cfg['url'].rstrip('/') + '/'
         self.modelo = cfg['modelo']
+        # Si el modelo principal está saturado, se prueban estos en orden.
+        self.alternativos = list(cfg.get('modelos_alternativos') or [])
         self.temperatura = cfg.get('temperatura', 0.6)
         self.clave = os.environ.get(cfg['clave'], '').strip()
         if not self.clave:
@@ -31,28 +33,43 @@ class IA:
             except urllib.error.HTTPError as e:
                 detalle = e.read().decode(errors='replace')[:800]
                 # Límite de peticiones o fallo temporal: espera y repite.
-                if e.code in (429, 500, 502, 503, 504) and intento < 3:
-                    time.sleep(20 * (intento + 1))
-                    continue
+                if e.code in (429, 500, 502, 503, 504):
+                    if intento < 3:
+                        time.sleep(20 * (intento + 1))
+                        continue
+                    raise _Saturado(f'La IA respondió con error {e.code}: {detalle}')
                 if e.code == 404:
                     raise SystemExit(f'El modelo «{self.modelo}» no existe en este servicio. '
                                      f'Mira los disponibles con: python scripts/weekly_post/main.py --modelos\n{detalle}')
                 raise SystemExit(f'La IA respondió con error {e.code}: {detalle}')
-        raise SystemExit('La IA no respondió después de varios intentos.')
+        raise _Saturado(f'La IA no respondió después de varios intentos ({self.modelo}).')
 
     def modelos(self) -> list[str]:
         return sorted(m['id'] for m in self._post('models').get('data', []))
 
     def json(self, mensajes: list[dict]) -> tuple[dict, str]:
         """Pide una respuesta JSON. Devuelve el objeto y el texto en bruto."""
-        r = self._post('chat/completions', {
-            'model': self.modelo,
-            'messages': mensajes,
-            'temperature': self.temperatura,
-            'response_format': {'type': 'json_object'},
-        })
+        ultimo = None
+        for modelo in [self.modelo, *self.alternativos]:
+            try:
+                r = self._post('chat/completions', {
+                    'model': modelo,
+                    'messages': mensajes,
+                    'temperature': self.temperatura,
+                    'response_format': {'type': 'json_object'},
+                })
+                break
+            except _Saturado as e:
+                ultimo = e
+                print(f'Aviso: {modelo} está saturado; pruebo con el siguiente modelo.')
+        else:
+            raise SystemExit(str(ultimo))
         texto = r['choices'][0]['message']['content'] or ''
         return _lee_json(texto), texto
+
+
+class _Saturado(SystemExit):
+    """El servicio sigue saturado tras los reintentos."""
 
 
 def _lee_json(texto: str) -> dict:
