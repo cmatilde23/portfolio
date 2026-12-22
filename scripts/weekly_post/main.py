@@ -183,7 +183,7 @@ def main() -> None:
         termina(f'En Madrid son las {ahora:%H:%M}; la entrada se genera a las {ent["hora"]}:00.')
 
     desde = ahora - timedelta(days=args.dias or fue['dias'])
-    usuario, clave = os.environ.get('ZOTERO_USER_ID'), os.environ.get('ZOTERO_API_KEY')
+    usuario, clave = (os.environ.get('ZOTERO_USER_ID') or '').strip(), (os.environ.get('ZOTERO_API_KEY') or '').strip()
     if not usuario or not clave:
         raise SystemExit('Faltan ZOTERO_USER_ID y ZOTERO_API_KEY.')
     lecturas = Zotero(usuario, clave).lecturas(fue['zotero_coleccion'], desde)

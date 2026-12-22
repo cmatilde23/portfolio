@@ -14,7 +14,7 @@ class IA:
         self.url = cfg['url'].rstrip('/') + '/'
         self.modelo = cfg['modelo']
         self.temperatura = cfg.get('temperatura', 0.6)
-        self.clave = os.environ.get(cfg['clave'], '')
+        self.clave = os.environ.get(cfg['clave'], '').strip()
         if not self.clave:
             raise SystemExit(f'Falta la clave de la IA: define el secret o la variable {cfg["clave"]}.')
 
