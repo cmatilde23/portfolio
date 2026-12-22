@@ -1,11 +1,11 @@
 ---
-/** Las tres capas de datos del TFM, dibujadas como planos apilados. */
+/** Las tres capas de datos de la colección textil, dibujadas como planos apilados. */
 import { idiomaDe } from '../i18n';
 const L = {
-  es: { alt: 'Tres planos apilados: arriba la colección, en medio la conexión y abajo el edificio. Unas líneas verticales unen cada pieza con su estancia.',
-    capas: [['Colección', 'Entre 10 y 15 piezas con ficha normalizada, según Spectrum o DOMUS: inventario, denominación, autor y fecha, materiales, ubicación, estado y riesgo.'], ['Conexión', 'Cada pieza, enlazada a su estancia y a las condiciones ambientales de esa estancia, posiblemente medidas con sensores IoT.'], ['Edificio', 'El modelo HBIM, con sus fases históricas y sus patologías.']] },
-  en: { alt: 'Three stacked planes: the collection on top, the link in the middle and the building below. Vertical lines join each piece to its room.',
-    capas: [['Collection', 'Ten to fifteen pieces with a standard record, following Spectrum or DOMUS: inventory number, name, author and date, materials, location, condition and risk.'], ['Link', 'Each piece, linked to its room and to the climate of that room, possibly measured with IoT sensors.'], ['Building', 'The HBIM model, with its historical phases and its damage.']] },
+  es: { alt: 'Tres planos apilados: arriba la colección, en medio la conexión y abajo el edificio. Unas líneas verticales unen cada prenda con su sala.',
+    capas: [['Colección', 'Una ficha normalizada por prenda, según Spectrum o DOMUS: inventario, denominación, autor y fecha, materiales, ubicación, estado y riesgo.'], ['Conexión', 'Cada prenda, enlazada a su sala, a su percha o caja y al clima de esa sala, posiblemente medido con sensores IoT.'], ['Edificio', 'El modelo HBIM, con sus fases históricas y sus patologías.']] },
+  en: { alt: 'Three stacked planes: the collection on top, the link in the middle and the building below. Vertical lines join each garment to its room.',
+    capas: [['Collection', 'One standard record per garment, following Spectrum or DOMUS: inventory number, name, author and date, materials, location, condition and risk.'], ['Link', 'Each garment, linked to its room, its hanger or box and the climate of that room, possibly measured with IoT sensors.'], ['Building', 'The HBIM model, with its historical phases and its damage.']] },
 }[idiomaDe(Astro.url)];
 
 const iso = (x: number, y: number, z: number) => [((x - y) * 0.866).toFixed(1), ((x + y) * 0.5 - z).toFixed(1)].join(' ');

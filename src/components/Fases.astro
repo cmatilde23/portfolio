@@ -1,57 +1,29 @@
 ---
-/** Cronograma de las ocho fases del hotel. Cada fase se abre y enseña su ficha (sin JavaScript). */
-import { fases, totalMeses } from '../data/hotel';
+/** Las ocho fases del caso del convento. Cada una se abre y enseña su ficha (sin JavaScript). */
+import { fases } from '../data/convento';
 import { idiomaDe } from '../i18n';
 const i = idiomaDe(Astro.url);
-const L = {
-  es: { aviso: 'Calendario provisional, pendiente de ajustar al edificio elegido.', mes: 'Mes', de: 'Meses', a: 'a', campos: ['Objetivo', 'Técnica', 'Entregable', 'Perfiles', 'Duración'], meses: 'meses' },
-  en: { aviso: 'Draft schedule, to be adjusted to the chosen building.', mes: 'Month', de: 'Months', a: 'to', campos: ['Aim', 'Technique', 'Deliverable', 'People', 'Length'], meses: 'months' },
-}[i];
-const pct = (n: number) => `${(n / totalMeses) * 100}%`;
+const L = { es: ['Qué hago', 'Qué enseño'], en: ['What I do', 'What I show'] }[i];
 ---
-<div class="fases ancho" style={`--meses:${totalMeses}`}>
-  <p><span class="prov">{L.aviso}</span></p>
-  <div class="escala" aria-hidden="true"><span>{L.mes}</span><div>{Array.from({ length: totalMeses }, (_, n) => <span>{n + 1}</span>)}</div></div>
-  <ol>
-    {fases.map((f, n) => {
-      const d = f[i], fin = f.inicio + f.meses - 1;
-      return (
-        <li><details name="fase" open={n === 2}>
-          <summary>
-            <span class="nombre"><span class="n">{n + 1}</span><span class="serif">{d.nombre}</span></span>
-            <span class="pista"><span class="barra" style={`left:${pct(f.inicio - 1)};width:${pct(f.meses)}`}><span class="oculto">{L.de} {f.inicio} {L.a} {fin}</span></span></span>
-          </summary>
-          <dl>{[d.objetivo, d.tecnica, d.entregable, d.perfiles, `${f.meses} ${L.meses}`].map((v, k) => <div><dt>{L.campos[k]}</dt><dd>{v}</dd></div>)}</dl>
-        </details></li>
-      );
-    })}
-  </ol>
-</div>
+<ol class="fases ancho">
+  {fases.map((f, n) => (
+    <li><details name="fase" open={n === 4}>
+      <summary><span class="n">{n + 1}</span><span class="serif">{f[i].nombre}</span></summary>
+      <dl>{[f[i].hago, f[i].enseno].map((v, k) => <div><dt>{L[k]}</dt><dd>{v}</dd></div>)}</dl>
+    </details></li>
+  ))}
+</ol>
 <style>
-  .fases { --izq: 22rem; }
-  .escala, summary { display: grid; grid-template-columns: var(--izq) 1fr; align-items: center; }
-  .escala { font-size: .875rem; color: var(--sepia); margin-top: 18px; margin-bottom: -8px; }
-  .escala div { display: grid; grid-template-columns: repeat(var(--meses), 1fr); }
-  .escala div span { padding-left: 4px; }
-  ol { list-style: none; padding: 0; margin-top: 14px; border-bottom: 1px solid var(--tinta); }
+  .fases { list-style: none; padding: 0; border-bottom: 1px solid var(--tinta); }
   li { border-top: 1px solid var(--tinta); }
-  summary { list-style: none; cursor: pointer; min-height: 56px; }
+  summary { list-style: none; cursor: pointer; min-height: 56px; display: flex; gap: 12px; align-items: baseline; padding: 14px 12px 8px 0; }
   summary::-webkit-details-marker { display: none; }
-  .nombre { display: flex; gap: 12px; align-items: baseline; padding: 8px 12px 8px 0; }
   .n { font-weight: 600; width: 1.2em; }
   .serif { font-size: 1.45rem; line-height: 1.05; }
-  .pista { position: relative; align-self: stretch; background: repeating-linear-gradient(90deg, var(--linea) 0 1px, transparent 1px calc(100% / var(--meses))); }
-  .barra { position: absolute; top: 14px; bottom: 14px; background: var(--granate); transition: background-color .15s; }
-  details[open] .barra { background: #c9a24a; }
   details[open] summary, dl { background-color: var(--amarillo); }
-  details[open] .nombre { padding-left: 12px; }
+  details[open] summary { padding-left: 12px; }
   @media (hover: hover) { summary:hover .serif { text-decoration: underline 1px; text-underline-offset: 5px; } }
-  dl { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px 28px; padding: 14px 20px 26px 40px; font-size: .9375rem; line-height: 1.45; }
+  dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 40px; padding: 8px 20px 26px 42px; }
   dt { font-weight: 600; margin-bottom: 2px; }
-  @media (max-width: 900px) {
-    .escala { display: none; }
-    summary { grid-template-columns: 1fr; }
-    .pista { height: 30px; } .barra { top: 5px; bottom: 9px; }
-    dl { grid-template-columns: 1fr; gap: 10px; padding: 8px 16px 20px 12px; }
-  }
+  @media (max-width: 900px) { dl { grid-template-columns: 1fr; gap: 10px; padding: 8px 16px 20px 12px; } }
 </style>

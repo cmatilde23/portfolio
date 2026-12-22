@@ -1,5 +1,5 @@
 {
- "aviso": "Datos de ejemplo. Las piezas, los estados y las medidas son inventados y se sustituirán cuando avance el TFM.",
+ "aviso": "Datos de ejemplo. Las prendas, los estados y las medidas son inventados y se sustituirán cuando empiece el TFM.",
  "estancias": [
   {
    "id": "nave",
@@ -170,186 +170,186 @@
  "piezas": [
   {
    "inventario": "EJ-001",
-   "denominacion": "Retablo",
-   "autor": "Autor de ejemplo",
-   "material": "Madera policromada",
-   "estancia": "mayor",
-   "estado": "Regular",
-   "riesgo": "Alto",
-   "en": [
-    "Altarpiece",
-    "Polychrome wood"
-   ]
-  },
-  {
-   "inventario": "EJ-002",
-   "denominacion": "Sagrario",
-   "autor": "Autor de ejemplo",
-   "material": "Plata",
-   "estancia": "mayor",
-   "estado": "Bueno",
-   "riesgo": "Bajo",
-   "en": [
-    "Tabernacle",
-    "Silver"
-   ]
-  },
-  {
-   "inventario": "EJ-003",
-   "denominacion": "Pintura sobre tabla",
-   "autor": "Autor de ejemplo",
-   "material": "Óleo sobre tabla",
-   "estancia": "mayor",
-   "estado": "Malo",
-   "riesgo": "Alto",
-   "en": [
-    "Panel painting",
-    "Oil on panel"
-   ]
-  },
-  {
-   "inventario": "EJ-004",
-   "denominacion": "Frontal de altar",
-   "autor": "Autor de ejemplo",
-   "material": "Seda e hilo metálico",
-   "estancia": "mayor",
-   "estado": "Regular",
-   "riesgo": "Medio",
-   "en": [
-    "Altar frontal",
-    "Silk and metal thread"
-   ]
-  },
-  {
-   "inventario": "EJ-005",
-   "denominacion": "Crucificado",
-   "autor": "Autor de ejemplo",
-   "material": "Madera policromada",
-   "estancia": "nave",
-   "estado": "Bueno",
-   "riesgo": "Medio",
-   "en": [
-    "Crucifix",
-    "Polychrome wood"
-   ]
-  },
-  {
-   "inventario": "EJ-006",
-   "denominacion": "Púlpito",
-   "autor": "Autor de ejemplo",
-   "material": "Hierro y madera",
-   "estancia": "nave",
-   "estado": "Bueno",
-   "riesgo": "Bajo",
-   "en": [
-    "Pulpit",
-    "Iron and wood"
-   ]
-  },
-  {
-   "inventario": "EJ-007",
-   "denominacion": "Lienzo de ánimas",
-   "autor": "Autor de ejemplo",
-   "material": "Óleo sobre lienzo",
-   "estancia": "nave",
-   "estado": "Regular",
-   "riesgo": "Medio",
-   "en": [
-    "Canvas of souls",
-    "Oil on canvas"
-   ]
-  },
-  {
-   "inventario": "EJ-008",
-   "denominacion": "Capa pluvial",
+   "denominacion": "Vestido de noche",
    "autor": "Autor de ejemplo",
    "material": "Seda bordada",
-   "estancia": "sacristia",
-   "estado": "Malo",
+   "estancia": "mayor",
+   "estado": "Regular",
    "riesgo": "Alto",
    "en": [
-    "Cope",
+    "Evening dress",
     "Embroidered silk"
    ]
   },
   {
-   "inventario": "EJ-009",
-   "denominacion": "Cáliz",
+   "inventario": "EJ-002",
+   "denominacion": "Vestido de cóctel",
    "autor": "Autor de ejemplo",
-   "material": "Plata dorada",
+   "material": "Crepé de lana",
+   "estancia": "mayor",
+   "estado": "Bueno",
+   "riesgo": "Bajo",
+   "en": [
+    "Cocktail dress",
+    "Wool crêpe"
+   ]
+  },
+  {
+   "inventario": "EJ-003",
+   "denominacion": "Corsé",
+   "autor": "Autor de ejemplo",
+   "material": "Satén y ballenas",
+   "estancia": "mayor",
+   "estado": "Malo",
+   "riesgo": "Alto",
+   "en": [
+    "Corset",
+    "Satin and boning"
+   ]
+  },
+  {
+   "inventario": "EJ-004",
+   "denominacion": "Capa",
+   "autor": "Autor de ejemplo",
+   "material": "Terciopelo e hilo metálico",
+   "estancia": "mayor",
+   "estado": "Regular",
+   "riesgo": "Medio",
+   "en": [
+    "Cape",
+    "Velvet and metal thread"
+   ]
+  },
+  {
+   "inventario": "EJ-005",
+   "denominacion": "Abrigo",
+   "autor": "Autor de ejemplo",
+   "material": "Lana",
+   "estancia": "nave",
+   "estado": "Bueno",
+   "riesgo": "Medio",
+   "en": [
+    "Coat",
+    "Wool"
+   ]
+  },
+  {
+   "inventario": "EJ-006",
+   "denominacion": "Traje de chaqueta",
+   "autor": "Autor de ejemplo",
+   "material": "Tweed",
+   "estancia": "nave",
+   "estado": "Bueno",
+   "riesgo": "Bajo",
+   "en": [
+    "Skirt suit",
+    "Tweed"
+   ]
+  },
+  {
+   "inventario": "EJ-007",
+   "denominacion": "Vestido de lentejuelas",
+   "autor": "Autor de ejemplo",
+   "material": "Tul y lentejuelas",
+   "estancia": "nave",
+   "estado": "Regular",
+   "riesgo": "Medio",
+   "en": [
+    "Sequinned dress",
+    "Tulle and sequins"
+   ]
+  },
+  {
+   "inventario": "EJ-008",
+   "denominacion": "Vestido de látex",
+   "autor": "Autor de ejemplo",
+   "material": "Látex",
+   "estancia": "sacristia",
+   "estado": "Malo",
+   "riesgo": "Alto",
+   "en": [
+    "Latex dress",
+    "Latex"
+   ]
+  },
+  {
+   "inventario": "EJ-009",
+   "denominacion": "Falda",
+   "autor": "Autor de ejemplo",
+   "material": "Algodón",
    "estancia": "sacristia",
    "estado": "Bueno",
    "riesgo": "Bajo",
    "en": [
-    "Chalice",
-    "Gilt silver"
+    "Skirt",
+    "Cotton"
    ]
   },
   {
    "inventario": "EJ-010",
-   "denominacion": "Cajonera",
+   "denominacion": "Chaqueta",
    "autor": "Autor de ejemplo",
-   "material": "Nogal",
+   "material": "Cuero",
    "estancia": "sacristia",
    "estado": "Bueno",
    "riesgo": "Medio",
    "en": [
-    "Vestment chest",
-    "Walnut"
+    "Jacket",
+    "Leather"
    ]
   },
   {
    "inventario": "EJ-011",
-   "denominacion": "Libro coral",
+   "denominacion": "Vestido de punto",
    "autor": "Autor de ejemplo",
-   "material": "Pergamino",
+   "material": "Punto de viscosa",
    "estancia": "coro",
    "estado": "Regular",
    "riesgo": "Alto",
    "en": [
-    "Choir book",
-    "Parchment"
+    "Knit dress",
+    "Viscose knit"
    ]
   },
   {
    "inventario": "EJ-012",
-   "denominacion": "Facistol",
+   "denominacion": "Zapatos",
    "autor": "Autor de ejemplo",
-   "material": "Nogal",
+   "material": "Cuero y madera",
    "estancia": "coro",
    "estado": "Bueno",
    "riesgo": "Bajo",
    "en": [
-    "Lectern",
-    "Walnut"
+    "Shoes",
+    "Leather and wood"
    ]
   },
   {
    "inventario": "EJ-013",
-   "denominacion": "Lápida",
+   "denominacion": "Sombrero",
    "autor": "Autor de ejemplo",
-   "material": "Piedra caliza",
+   "material": "Fieltro",
    "estancia": "lateral",
    "estado": "Regular",
    "riesgo": "Bajo",
    "en": [
-    "Gravestone",
-    "Limestone"
+    "Hat",
+    "Felt"
    ]
   },
   {
    "inventario": "EJ-014",
-   "denominacion": "Imagen de vestir",
+   "denominacion": "Vestido plisado",
    "autor": "Autor de ejemplo",
-   "material": "Madera y textil",
+   "material": "Gasa de seda",
    "estancia": "lateral",
    "estado": "Malo",
    "riesgo": "Alto",
    "en": [
-    "Dressed statue",
-    "Wood and textile"
+    "Pleated dress",
+    "Silk chiffon"
    ]
   }
  ],
- "avisoEn": "Sample data. The pieces, conditions and readings are invented and will be replaced as the thesis progresses."
+ "avisoEn": "Sample data. The garments, conditions and readings are invented and will be replaced when the thesis starts."
 }

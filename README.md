@@ -38,8 +38,8 @@ Dentro del texto puedes usar:
 - `<Hueco texto="Planta del recorrido." />` para guardar el sitio de una imagen.
 - `<Capas lateral />` para el comparador. Sus imágenes y notas están en `src/data/obras.ts`. Con `obra="terciopelo"` enseña el mapa de incertidumbre.
 - `<Panel />` para los gráficos. Sus datos están en `src/data/inventario-ejemplo.json`.
-- `<Fases />` para el cronograma del hotel (`src/data/hotel.ts`) y `<Pantallas />` para sus bocetos.
-- `<EsquemaBim />` para las tres capas del TFM de BIM.
+- `<Fases />` para las ocho fases del convento (`src/data/convento.ts`).
+- `<EsquemaBim />` para las tres capas de la colección textil.
 - `<Flujo pasos={[['Escanear', 'Qué se hace'], ['Imprimir', 'Qué se hace']]} />` para un proceso por pasos.
 - `<Cartela>Autor, fuente y licencia</Cartela>` debajo de una imagen.
 

@@ -7,7 +7,7 @@ export const sobre: Record<'es' | 'en', Sobre> = {
     foto: 'Retrato', cv: 'Descarga del CV pendiente',
     bloques: [
       { titulo: 'Formación', filas: [
-        ['Desde enero de 2027', 'Máster de gestión de activos y BIM, Universidad de Zaragoza'],
+        ['Desde septiembre de 2027', 'Máster de gestión de activos y BIM, Universidad de Zaragoza'],
         ['En curso', 'Máster de investigación en ingeniería, Universidad de Extremadura'],
         ['Grado', 'Ingeniería industrial y ADE'],
       ] },
@@ -28,7 +28,7 @@ export const sobre: Record<'es' | 'en', Sobre> = {
     foto: 'Portrait', cv: 'CV download to come',
     bloques: [
       { titulo: 'Education', filas: [
-        ['From January 2027', 'Master’s in asset management and BIM, University of Zaragoza'],
+        ['From September 2027', 'Master’s in asset management and BIM, University of Zaragoza'],
         ['In progress', 'Master’s in engineering research, University of Extremadura'],
         ['Degree', 'Industrial engineering and business administration'],
       ] },

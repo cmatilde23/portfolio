@@ -6,7 +6,6 @@ import Panel from '../components/Panel.astro';
 import Hueco from '../components/Hueco.astro';
 import Provisional from '../components/Provisional.astro';
 import Fases from '../components/Fases.astro';
-import Pantallas from '../components/Pantallas.astro';
 import EsquemaBim from '../components/EsquemaBim.astro';
 import Flujo from '../components/Flujo.astro';
 import Cartela from '../components/Cartela.astro';
@@ -39,7 +38,7 @@ const c = colores[d.color], cs = colores[sig.data.color];
         <nav aria-label={L.apartados}>{apartados.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}</nav>
       </div>
     </header>
-    <div class="texto margen"><Content components={{ Capas, Panel, Hueco, Provisional, Fases, Pantallas, EsquemaBim, Flujo, Cartela }} /></div>
+    <div class="texto margen"><Content components={{ Capas, Panel, Hueco, Provisional, Fases, EsquemaBim, Flujo, Cartela }} /></div>
   </article>
   <a class="siguiente" href={ruta(`${rutas.proyectos[i]}${slug(sig.id)}/`)} style={`--f:${cs.fondo};--t:${cs.texto}`}>
     <span class="solapa">{L.siguiente}</span>

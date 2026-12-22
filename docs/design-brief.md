@@ -68,8 +68,7 @@ La web es una excavación. La pintura aparece cortada en capas, como un perfil d
 | --- | --- | --- |
 | Hans Memling, *La Virgen con el Niño y las santas Catalina y Bárbara*, The Met 14.40.634: [visible](https://commons.wikimedia.org/wiki/File:Virgin_and_Child_with_Saints_Catherine_of_Alexandria_and_Barbara_MET_DT1465FXD.jpg), [infrarrojo](https://commons.wikimedia.org/wiki/File:Virgin_and_Child_with_Saints_Catherine_of_Alexandria_and_Barbara_MET_LC-14_40_634_Suppl_4_IRR.jpg), [rayos X](https://commons.wikimedia.org/wiki/File:Virgin_and_Child_with_Saints_Catherine_of_Alexandria_and_Barbara_MET_LC-14_40_634_Suppl_5_xray.jpg) | Capas | CC0 |
 | Terciopelo con las armas de Felipe II, The Met | Textiles | CC0 |
-| Sección de Sant'Andrea al Quirinale, The Met | BIM | CC0 |
-| Claustro del Parador de Plasencia, Zarateman | Hotel | CC0 |
+| Sección de Sant'Andrea al Quirinale, The Met | Colección textil | CC0 |
 | Bronce Carriazo, Ángel M. Felicísimo | Tartessos | CC BY 2.0 |
 
 Las tres imágenes de Memling son reales y están alineadas por software para que coincidan; la radiografía lleva además un ajuste de contraste. Las frases que describen cada capa dicen solo lo que se ve y hay que contrastarlas con la ficha del museo.
