@@ -47,7 +47,7 @@ class IA:
     def modelos(self) -> list[str]:
         return sorted(m['id'] for m in self._post('models').get('data', []))
 
-    def json(self, mensajes: list[dict]) -> tuple[dict, str]:
+    def json(self, mensajes: list[dict], _reintento: bool = False) -> tuple[dict, str]:
         """Pide una respuesta JSON. Devuelve el objeto y el texto en bruto."""
         ultimo = None
         for modelo in [self.modelo, *self.alternativos]:
@@ -65,7 +65,17 @@ class IA:
         else:
             raise SystemExit(str(ultimo))
         texto = r['choices'][0]['message']['content'] or ''
-        return _lee_json(texto), texto
+        try:
+            return _lee_json(texto), texto
+        except _JsonMalo:
+            if _reintento:
+                raise
+            print('Aviso: la respuesta no era JSON válido; lo pido otra vez.')
+            return self.json(mensajes, _reintento=True)
+
+
+class _JsonMalo(SystemExit):
+    """La respuesta no se pudo leer como JSON."""
 
 
 class _Saturado(SystemExit):
@@ -75,10 +85,16 @@ class _Saturado(SystemExit):
 def _lee_json(texto: str) -> dict:
     t = texto.strip()
     t = re.sub(r'^```(?:json)?\s*|\s*```$', '', t)
+    # strict=False admite saltos de línea sin escapar dentro de los textos,
+    # que algunos modelos (p. ej. Flash Lite) devuelven a veces.
     try:
-        return json.loads(t)
+        return json.loads(t, strict=False)
     except json.JSONDecodeError:
-        m = re.search(r'\{.*\}', t, re.S)
-        if m:
-            return json.loads(m.group())
-        raise SystemExit(f'La IA no devolvió JSON válido:\n{texto[:1000]}')
+        pass
+    m = re.search(r'\{.*\}', t, re.S)
+    if m:
+        try:
+            return json.loads(m.group(), strict=False)
+        except json.JSONDecodeError:
+            pass
+    raise _JsonMalo(f'La IA no devolvió JSON válido:\n{texto[:1000]}')
