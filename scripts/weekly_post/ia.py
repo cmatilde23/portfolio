@@ -28,7 +28,7 @@ class IA:
         )
         for intento in range(4):
             try:
-                with urllib.request.urlopen(req, timeout=180) as r:
+                with urllib.request.urlopen(req, timeout=120) as r:
                     return json.loads(r.read())
             except urllib.error.HTTPError as e:
                 detalle = e.read().decode(errors='replace')[:800]
@@ -42,6 +42,13 @@ class IA:
                     raise _NoDisponible(f'El modelo «{(datos or {}).get("model", self.modelo)}» no existe en este servicio. '
                                      f'Mira los disponibles con: python scripts/weekly_post/main.py --modelos\n{detalle}')
                 raise SystemExit(f'La IA respondió con error {e.code}: {detalle}')
+            except (TimeoutError, urllib.error.URLError, ConnectionError) as e:
+                # El servicio no contesta a tiempo (suele ser saturación):
+                # un reintento y, si sigue igual, se pasa al siguiente modelo.
+                if intento < 1:
+                    time.sleep(15)
+                    continue
+                raise _Saturado(f'La IA no contestó a tiempo ({e}).')
         raise _Saturado(f'La IA no respondió después de varios intentos ({self.modelo}).')
 
     def modelos(self) -> list[str]:
